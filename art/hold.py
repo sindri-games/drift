@@ -12,7 +12,7 @@ starts holding the handhold at the aft end, looking down the hold at the
 handhold on the forward bulkhead. The movement is all Decay
 (`scripts/diver.decay`); this script only places things.
 
-Run from anywhere: `python3 games/drift/art/hold.py`. Re-running it changes
+Run from anywhere: `python3 art/hold.py`. Re-running it changes
 nothing: the textures are drawn from fixed numbers and the scene is written
 with sorted, fixed formatting."""
 import json

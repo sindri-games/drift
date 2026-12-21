@@ -12,7 +12,7 @@ so re-running this changes nothing.
 import pathlib
 import sys
 
-TOOLS = pathlib.Path(__file__).resolve().parents[3] / "tools"
+TOOLS = pathlib.Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 
 from glb import Material, Mesh  # noqa: E402

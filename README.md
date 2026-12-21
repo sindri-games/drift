@@ -70,13 +70,13 @@ about the view's own axes, so there is no "up" and no flip when looking past
 vertical.
 
 ```sh
-cargo run -p sindri-player -- games/drift
+cargo run --manifest-path ../sindri-engine/Cargo.toml -p sindri-player -- .
 ```
 
 ## How it is made
 
 There is no game code in Rust. The wreckage's models are made by
-`art/wreck.py` with the repository's GLB writer. `art/blocks.py` builds
+`art/wreck.py` with the GLB writer in `tools/glb.py`. `art/blocks.py` builds
 the shuttle's block set, with modeled hull plates, deck treads, service
 panels, ribs, hazard bands, lights, and vents. Their glTF normal and packed
 roughness/metalness maps give the finishes different responses to light.
@@ -87,10 +87,10 @@ on the engine's 3D distance joints. `src/lib.rs` is a test harness that plays th
 project the way every host does.
 
 ```sh
-python3 games/drift/art/blocks.py
-python3 games/drift/art/hold.py
-cargo run --quiet --package decay-lsp -- --check games/drift/assets/scripts/diver.decay
-cargo test -p drift
+python3 art/blocks.py
+python3 art/hold.py
+cargo run --quiet --manifest-path ../sindri-engine/Cargo.toml --package decay-lsp -- --check assets/scripts/diver.decay
+cargo test
 ```
 
 `tests/wreckage.rs` takes salvage and stows it, knocks debris away and flies
@@ -119,3 +119,30 @@ With no thrusters, scramble: hold any wall or hull with F or ACTION and crawl
 along it with the stick or WASD; hold JUMP while holding on to coil a harder
 push-off; take loose cargo in hand and throw it with JUMP to drift the other
 way.
+
+## Development
+
+DRIFT is a [Sindri](https://github.com/vardirhq/sindri-engine) project: the
+game is `assets/` (its scenes, block set and Decay), `art/` holds the scripts
+that make its models, textures and scene, and `src/` with `tests/` is the
+headless harness that plays it. It builds against the engine commit in
+`.sindri-engine`; `python3 tools/pin_engine.py <commit>` moves the pin.
+[docs/plan.md](docs/plan.md) is the design and the order of work.
+
+For the project checks, use the engine's tools at the same commit:
+
+```sh
+git clone https://github.com/vardirhq/sindri-engine ../sindri-engine
+git -C ../sindri-engine checkout "$(cat .sindri-engine)"
+cargo run -q --manifest-path ../sindri-engine/Cargo.toml -p decay-lsp -- --check .
+cargo run -q --manifest-path ../sindri-engine/Cargo.toml -p sindri-cli -- project check .
+```
+
+CI runs these and `cargo test` on every push and pull request and deploys
+`main` to Pages at <https://sindri-games.github.io/drift/>. A nightly run
+checks the game against the engine's `main`, so a breaking engine change shows
+up within a day.
+
+The game's history before it moved here is in
+[vardirhq/sindri-engine](https://github.com/vardirhq/sindri-engine) under
+`games/drift`; this repository carries those commits.
