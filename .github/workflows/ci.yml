@@ -69,7 +69,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config libvulkan1 mesa-vulkan-drivers
       - name: Format, lint and test the harness
         working-directory: game
         run: |
@@ -114,6 +114,8 @@ jobs:
           test -s "$RUNNER_TEMP/web/index.html"
           test -s "$RUNNER_TEMP/web/pkg/sindri_player_bg.wasm"
       # DRIFT is played held sideways, so its phone is landscape.
+      # Chromium draws WebGPU through SwiftShader's Vulkan, which needs the
+      # Vulkan loader installed above; without it the first buffer fails.
       - name: Start in a real browser on a phone
         run: |
           npm install --prefix sindri-engine/scripts/browser
