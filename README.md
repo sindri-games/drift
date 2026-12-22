@@ -86,6 +86,11 @@ roughness/metalness maps give the finishes different responses to light.
 on the engine's 3D distance joints. `src/lib.rs` is a test harness that plays the
 project the way every host does.
 
+Rerunning the art scripts draws the same pixels. The block models can still
+come out with different bytes, because the PNGs they embed are compressed by
+whichever zlib your Pillow was built with; that changes the file, not the
+picture, so there is no need to commit it.
+
 ```sh
 python3 art/blocks.py
 python3 art/hold.py
