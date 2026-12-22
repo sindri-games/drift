@@ -113,6 +113,23 @@ jobs:
           cp -R sindri-engine/crates/sindri-player/pkg/. "$RUNNER_TEMP/web/pkg/"
           test -s "$RUNNER_TEMP/web/index.html"
           test -s "$RUNNER_TEMP/web/pkg/sindri_player_bg.wasm"
+      # DRIFT is played held sideways, so its phone is landscape.
+      - name: Start in a real browser on a phone
+        run: |
+          npm install --prefix sindri-engine/scripts/browser
+          npx --prefix sindri-engine/scripts/browser playwright install-deps chromium
+          npx --prefix sindri-engine/scripts/browser playwright install chromium
+          mkdir -p "$RUNNER_TEMP/browser"
+          SINDRI_EXPECT_ASSETS=1 SINDRI_BASE_PATH=/drift/ \
+            SINDRI_VIEWPORT_WIDTH=844 SINDRI_VIEWPORT_HEIGHT=390 \
+            node sindri-engine/scripts/browser/smoke.mjs "$RUNNER_TEMP/web" "$RUNNER_TEMP/browser/drift-phone.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift-browser-${{ github.run_id }}
+          path: ${{ runner.temp }}/browser
+          if-no-files-found: ignore
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: drift-web-${{ github.run_id }}
