@@ -3,17 +3,17 @@
 from glb import Material, Mesh
 
 MATERIALS = {
-    "seal": Material("#39454b", roughness=0.83, metallic=0.22),
-    "enamel": Material("#c1c6b8", roughness=0.61, metallic=0.18),
-    "edge": Material("#71827e", roughness=0.42, metallic=0.48),
-    "steel": Material("#687a84", roughness=0.66, metallic=0.44),
-    "tread": Material("#86999c", roughness=0.49, metallic=0.57),
-    "primer": Material("#52666a", roughness=0.72, metallic=0.29),
-    "rib": Material("#657977", roughness=0.54, metallic=0.45),
-    "ceramic": Material("#c0bbab", roughness=0.66, metallic=0.14),
-    "fastener": Material("#a5ada0", roughness=0.48, metallic=0.58),
-    "oxide": Material("#b26340", roughness=0.61, metallic=0.22),
-    "amber": Material("#dba64c", roughness=0.64, metallic=0.15),
+    "seal": Material("#565a5e", roughness=1.0, metallic=1.0),
+    "enamel": Material("#ddd9d0", roughness=1.0, metallic=1.0),
+    "edge": Material("#b9bab8", roughness=1.0, metallic=1.0),
+    "steel": Material("#a2a6aa", roughness=1.0, metallic=1.0),
+    "tread": Material("#c9cbcc", roughness=1.0, metallic=1.0),
+    "primer": Material("#83888d", roughness=1.0, metallic=1.0),
+    "rib": Material("#9a9fa3", roughness=1.0, metallic=1.0),
+    "ceramic": Material("#e6e0d2", roughness=1.0, metallic=1.0),
+    "fastener": Material("#d0d1d0", roughness=1.0, metallic=1.0),
+    "oxide": Material("#d9632c", roughness=1.0, metallic=1.0),
+    "amber": Material("#f2ab2e", roughness=1.0, metallic=1.0),
     "lens": Material("#dedfc1", roughness=0.33, emissive="#ffedbd"),
 }
 
@@ -48,7 +48,7 @@ def rectangle(bounds, depth):
             (right, top, depth), (left, top, depth)]
 
 
-def panel(mesh, face, center, *, outer=0.025, inner=0.075, depth=0.032,
+def panel(mesh, face, center, *, outer=0.008, inner=0.022, depth=0.012,
           rim="seal", bevel="edge"):
     """Welded perimeter and sloped shoulders around a recessed insert."""
     def square(inset, z):
@@ -194,8 +194,8 @@ def texture_slots(maps, finishes):
 FINISHES = {
     "enamel": "enamel", "oxide": "enamel", "amber": "enamel",
     "edge": "brushed", "steel": "brushed", "tread": "brushed", "fastener": "brushed",
-    "primer": "primer", "seal": "primer", "rib": "primer",
-    "ceramic": "ceramic", "lens": "lens",
+    "primer": "enamel", "seal": "enamel", "rib": "brushed",
+    "ceramic": "enamel", "lens": "lens",
 }
 
 

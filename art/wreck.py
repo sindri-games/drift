@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Builds DRIFT's wreckage models: `assets/models/*.glb`.
+"""Builds the shapes DRIFT's wreckage collides as: `assets/models/*.glb`.
 
-Stage 4 of `docs/drift-plan.md`, "The wreckage". Everything outside the
-*Tern*'s forward hatch is made here from boxes and cylinders by the repository's
-own GLB writer (`tools/glb.py`), the way Causeway's art is: a derelict hull
-module torn open at one end, bent hull plates and a truss girder for the debris
-field, the salvage canisters worth going out for, and a starfield drawn as one
-model so the dark has depth.
+What is seen outside the *Tern* is `art/real/props.py`; these are the plain
+hulls the physics uses in their place, a few flat faces each: the derelict's
+shell torn open at one end, a bent hull plate, a truss girder and a salvage
+canister.
 
 Everything is drawn from fixed numbers and one seed, so re-running this changes
 nothing. `hold.py` places the models in the scene.
@@ -33,9 +31,6 @@ MATERIALS = {
     "canister": Material("#9aa0a6", roughness=0.4, metallic=0.7),
     "band": Material("#e2721c", roughness=0.6),
     "indicator": Material("#0a2a14", emissive="#2bff7a", strength=1.0),
-    "star": Material("#000000", emissive="#dfe8ff", strength=1.0),
-    "star-warm": Material("#000000", emissive="#ffd9a8", strength=1.0),
-    "local-star": Material("#000000", emissive="#fff1da", strength=4.0),
 }
 
 # The derelict: an octagonal hull module along X, torn open at its far end.
@@ -126,38 +121,12 @@ def canister():
 STAR_DISTANCE = 150.0
 
 
-def local_star():
-    """A visible emissive source for the scene's directional starlight."""
-    mesh = Mesh()
-    mesh.sphere("local-star", (0, 0, 0), 1.5, rings=12, segments=24)
-    mesh.write(MODELS / "local-star.glb", MATERIALS, name="local-star")
-
-
-def stars():
-    """Points of light on a far sphere: one model, so the whole sky is one draw."""
-    mesh = Mesh()
-    rng = random.Random(7)
-    for i in range(420):
-        # Even over the sphere: a uniform height and a uniform turn.
-        y = rng.uniform(-1, 1)
-        turn = rng.uniform(0, 2 * math.pi)
-        r = math.sqrt(1 - y * y)
-        direction = (r * math.cos(turn), y, r * math.sin(turn))
-        size = rng.choice((0.25, 0.3, 0.4, 0.6)) if i % 9 else 0.9
-        centre = tuple(c * STAR_DISTANCE for c in direction)
-        material = "star-warm" if i % 5 == 0 else "star"
-        mesh.box(material, centre, (size, size, size), rotation=(rng.uniform(0, 90), rng.uniform(0, 90), 0))
-    mesh.write(MODELS / "stars.glb", MATERIALS, name="stars")
-
-
 def main():
     MODELS.mkdir(parents=True, exist_ok=True)
     wreck()
     plate()
     girder()
     canister()
-    stars()
-    local_star()
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 A first-person survival and exploration game in zero gravity. The player wakes
 aboard the *Tern*, a damaged survey craft adrift in the dark, and has to go
-outside to keep it alive. `docs/drift-plan.md` is the design and the order of
+outside to keep it alive. `docs/plan.md` is the design and the order of
 work; this is a game rather than a showcase (`AGENTS.md`).
 
 ## What plays now
@@ -51,7 +51,8 @@ hold at the handhold on the forward bulkhead.
 | U | Unclip from the tether; near its loose end, clip back on |
 | G | Take the salvage in reach |
 
-On a phone held sideways the controls are on screen: a move stick on the left,
+On a phone held sideways the controls are on screen (they step aside for a
+keyboard or a captured mouse): a move stick on the left,
 a view stick on the right, roll buttons, and ACTION, JUMP and CROUCH. ACTION is
 whatever you aim at: tap it at the airlock panel, by salvage or at the seat,
 and hold it to hold on to a handhold. JUMP is up in space and CROUCH down.
@@ -75,23 +76,30 @@ cargo run --manifest-path ../sindri-engine/Cargo.toml -p sindri-player -- .
 
 ## How it is made
 
-There is no game code in Rust. The wreckage's models are made by
-`art/wreck.py` with the GLB writer in `tools/glb.py`. `art/blocks.py` builds
+There is no game code in Rust. The rooms, props, suit and derelict are built in
+Blender by the scripts in `art/real/`, with surfaces mixed from photo scans; the
+plan's *The look* says how they fit together. `art/wreck.py` makes the plain
+shapes the wreckage collides with, using the GLB writer in `tools/glb.py`. `art/blocks.py` builds
 the shuttle's block set, with modeled hull plates, deck treads, service
 panels, ribs, hazard bands, lights, and vents. Their glTF normal and packed
 roughness/metalness maps give the finishes different responses to light.
-`art/hold.py` writes the scene and its other textures. The diver is
+`art/hold.py` writes the scene. The diver is
 `assets/scripts/diver.decay`, the airlock `assets/scripts/airlock.decay`
 (sharing `Ship` in `assets/scripts/ship.decay`), the tether `assets/scripts/tether.decay`
 on the engine's 3D distance joints. `src/lib.rs` is a test harness that plays the
 project the way every host does.
 
 Rerunning the art scripts draws the same pixels. The block models can still
-come out with different bytes, because the PNGs they embed are compressed by
-whichever zlib your Pillow was built with; that changes the file, not the
-picture, so there is no need to commit it.
+come out with different bytes, because the pictures they embed are compressed by
+whichever library your Pillow was built with, so there is no need to commit that.
 
 ```sh
+pip install bpy numpy pillow scipy    # Blender as a Python module
+python3 art/real/fetch_scans.py       # the photo scans, once
+python3 art/real/station.py           # the ship's rooms and the ruin
+python3 art/real/props.py             # doors, crates, suit, ropes, derelict...
+python3 art/real/sky.py
+python3 art/real/rooms_light.py       # what each room reflects, about 6 minutes
 python3 art/blocks.py
 python3 art/hold.py
 cargo run --quiet --manifest-path ../sindri-engine/Cargo.toml --package decay-lsp -- --check assets/scripts/diver.decay
@@ -108,6 +116,10 @@ stanchion, and unclips and clips back on. `tests/floating.rs` unclips, pushes of
 and catches the forward one, and checks that thrust is kept when the thrusters
 stop and that the brake takes it out again. The editor's
 `play_matches_the_build` test plays it the same in the editor as in a build.
+
+The photo scans are from [ambientCG](https://ambientcg.com), released under
+CC0 1.0: PaintedMetal002, MetalPlates013, DiamondPlate008C, Metal046B, Metal032,
+Rubber004, Fabric030, Rust004 and MetalWalkway014.
 
 Chakra Petch is under the SIL Open Font License (`assets/fonts/Fonts-OFL.txt`).
 

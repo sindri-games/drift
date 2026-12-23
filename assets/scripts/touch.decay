@@ -1,6 +1,7 @@
 // The phone's controls, held sideways: a move stick on the left, a view stick
-// on the right half, roll buttons, and Action, Jump and Crouch. Always on
-// screen. Action is whatever the view is on: the airlock panel, salvage, the
+// on the right half, roll buttons, and Action, Jump and Crouch. On screen from
+// the start, out of sight once a keyboard or mouse is flying, and back the
+// moment a finger lands. Action is whatever the view is on: the airlock panel, salvage, the
 // pilot's seat, or, held, the handhold in reach.
 //
 // This script only reads them into `Controls`; the diver, the pilot, the
@@ -17,6 +18,8 @@ const KNOB_TRAVEL: number = 0.16;
 // Where the ring rests, in from the left edge, while no thumb is on it.
 const REST_IN: number = 0.62;
 const REST_Y: number = -0.38;
+// How far below the screen the controls wait while keys are flying.
+const AWAY: number = 6.0;
 
 state Controls {
     // The stick: right and forward positive, -1 to 1.
@@ -53,6 +56,8 @@ script TouchControls {
     var roll_right: Entity = null;
     // How far the right thumb is from where it landed, in overlay units.
     var pulled: Vec2 = Vec2(0.0, 0.0);
+    // Whether the keyboard or mouse is flying, so the thumbs' controls are away.
+    var away: bool = false;
 
     fn start() {
         this.look = World.find("touch-look");
@@ -68,9 +73,11 @@ script TouchControls {
     }
 
     fn update(dt: number) {
+        put_away(Touch.count == 0 && (this.away || by_keys()));
+
         // The view stick's pad fills the right half, whatever shape the screen is.
         let half = Viewport.aspect * 0.5;
-        this.look.transform.position = Vec3(half, 0.0, 0.0);
+        this.look.transform.position = Vec3(half, below(), 0.0);
         this.look.transform.scale = Vec3(half * 2.0, 2.0, 1.0);
 
         let steering = Stick.held && Stick.anchor.x < 0.0;
@@ -117,10 +124,33 @@ script TouchControls {
         draw(steering, push);
     }
 
+    fn by_keys() -> bool {
+        return Pointer.locked || Input.Keyboard.axis("S", "W") != 0.0
+            || Input.Keyboard.axis("A", "D") != 0.0;
+    }
+
+    // How far the controls are moved down from their places.
+    fn below() -> number {
+        if this.away { return -AWAY; }
+        return 0.0;
+    }
+
+    fn put_away(away: bool) {
+        if away == this.away { return; }
+        let before = below();
+        this.away = away;
+        let by = Vec3(0.0, below() - before, 0.0);
+        this.up.transform.position = this.up.transform.position + by;
+        this.down.transform.position = this.down.transform.position + by;
+        this.action.transform.position = this.action.transform.position + by;
+        this.roll_left.transform.position = this.roll_left.transform.position + by;
+        this.roll_right.transform.position = this.roll_right.transform.position + by;
+    }
+
     // Each ring rests in its corner; the left one moves to where the left
     // thumb landed, and each knob shows how far its stick is pushed.
     fn draw(steering: bool, look: Vec2) {
-        var at = Vec2(REST_IN - Viewport.aspect, REST_Y);
+        var at = Vec2(REST_IN - Viewport.aspect, REST_Y + below());
         var push = Vec2(0.0, 0.0);
         if steering {
             at = Stick.anchor;
@@ -128,7 +158,7 @@ script TouchControls {
         }
         this.ring.transform.position = Vec3(at.x, at.y, 0.0);
         this.knob.transform.position = Vec3(at.x + push.x, at.y + push.y, 0.0);
-        let rest = Vec2(Viewport.aspect - REST_IN - 0.55, REST_Y + 0.05);
+        let rest = Vec2(Viewport.aspect - REST_IN - 0.55, REST_Y + 0.05 + below());
         this.look_ring.transform.position = Vec3(rest.x, rest.y, 0.0);
         this.look_knob.transform.position = Vec3(rest.x + look.x * KNOB_TRAVEL, rest.y + look.y * KNOB_TRAVEL, 0.0);
     }

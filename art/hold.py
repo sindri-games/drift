@@ -20,8 +20,6 @@ import math
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw
-
 import ship as ships
 import touch
 
@@ -50,78 +48,11 @@ TETHER_LINKS = 16
 LINK_RADIUS = 0.08
 
 
-# --- textures ---------------------------------------------------------------
-
-def panel_texture(path: Path) -> None:
-    """Grey hull plating: a grid of panels with seams, bolts and wear."""
-    size = 256
-    rng = random.Random(7)
-    image = Image.new("RGB", (size, size), (92, 96, 102))
-    draw = ImageDraw.Draw(image)
-    for _ in range(1800):
-        x, y = rng.randrange(size), rng.randrange(size)
-        shade = rng.randint(-10, 10)
-        draw.point((x, y), fill=(92 + shade, 96 + shade, 102 + shade))
-    step = size // 2
-    for i in range(0, size + 1, step):
-        draw.line([(i, 0), (i, size)], fill=(48, 50, 54), width=3)
-        draw.line([(0, i), (size, i)], fill=(48, 50, 54), width=3)
-    for px in range(0, size, step):
-        for py in range(0, size, step):
-            for bx, by in ((10, 10), (step - 10, 10), (10, step - 10), (step - 10, step - 10)):
-                draw.ellipse([px + bx - 3, py + by - 3, px + bx + 3, py + by + 3], fill=(130, 134, 140))
-    image.save(path, optimize=True)
-
-
-def grip_texture(path: Path) -> None:
-    """Safety yellow with black chevrons, so a handhold reads from across the hold."""
-    size = 64
-    image = Image.new("RGB", (size, size), (230, 182, 32))
-    draw = ImageDraw.Draw(image)
-    for offset in range(-size, size * 2, 16):
-        draw.polygon([(offset, 0), (offset + 8, 0), (offset + 8 - size, size), (offset - size, size)], fill=(26, 24, 20))
-    image.save(path, optimize=True)
-
-
-def line_texture(path: Path) -> None:
-    """High-visibility orange webbing, so the tether reads against the dark."""
-    size = 16
-    image = Image.new("RGB", (size, size), (240, 110, 30))
-    draw = ImageDraw.Draw(image)
-    for y in range(0, size, 4):
-        draw.line([(0, y), (size, y)], fill=(200, 80, 20))
-    image.save(path, optimize=True)
-
-
-def door_texture(path: Path) -> None:
-    """A pressure door: dark plate with a yellow-and-black edge and a window slot."""
-    size = 128
-    image = Image.new("RGB", (size, size), (70, 76, 84))
-    draw = ImageDraw.Draw(image)
-    for offset in range(-size, size * 2, 20):
-        draw.polygon([(offset, 0), (offset + 10, 0), (offset + 10 - 12, 12), (offset - 12, 12)], fill=(220, 170, 30))
-        draw.polygon([(offset, size - 12), (offset + 10, size - 12), (offset - 2, size), (offset - 12, size)], fill=(220, 170, 30))
-    draw.rectangle([44, 30, 84, 46], fill=(20, 26, 34))
-    image.save(path, optimize=True)
-
-
-def crate_texture(path: Path) -> None:
-    """A stencilled orange cargo crate."""
-    size = 128
-    image = Image.new("RGB", (size, size), (176, 92, 40))
-    draw = ImageDraw.Draw(image)
-    draw.rectangle([0, 0, size - 1, size - 1], outline=(70, 40, 20), width=6)
-    draw.line([(0, 0), (size, size)], fill=(120, 62, 28), width=8)
-    draw.line([(size, 0), (0, size)], fill=(120, 62, 28), width=8)
-    draw.rectangle([40, 52, 88, 76], fill=(232, 220, 200))
-    image.save(path, optimize=True)
-
-
 # --- entities ---------------------------------------------------------------
 
-def box_piece(layers=SOLID, friction=0.6, restitution=0.1):
+def box_piece(layers=SOLID, friction=0.6, restitution=0.1, size=(1, 1, 1)):
     return {
-        "shape": {"shape": "box", "half_extents": [0.5, 0.5, 0.5]},
+        "shape": {"shape": "box", "half_extents": [round(s / 2, 4) for s in size]},
         "offset": [0, 0, 0],
         "rotation": [0, 0, 0, 1],
         "sensor": False,
@@ -161,55 +92,42 @@ def entity(id_, name=None, position=(0, 0, 0), scale=(1, 1, 1), rotation=(0, 0, 
     return out
 
 
-PANEL = 2.5   # roughly how big one plate of hull is, in metres
-
-
 def wall(id_, position, scale):
-    """A wall laid as plates about PANEL across, so the plating keeps its size.
-
-    The texture stretches over a whole cube face, so a long wall made of one
-    cube would show four plates the size of a room. Each plate is its own solid
-    cube; together they close the wall."""
-    thin = min(range(3), key=lambda i: scale[i])
-    spans = [i for i in range(3) if i != thin]
-    counts = [max(1, round(scale[i] / PANEL)) for i in spans]
-    plates = []
-    for a in range(counts[0]):
-        for b in range(counts[1]):
-            centre = list(position)
-            size = list(scale)
-            for axis, count, index in ((spans[0], counts[0], a), (spans[1], counts[1], b)):
-                size[axis] = scale[axis] / count
-                centre[axis] = position[axis] - scale[axis] / 2 + size[axis] * (index + 0.5)
-            plates.append(entity(
-                f"{id_}-{a}-{b}",
-                position=centre,
-                scale=size,
-                **{
-                    "sindri.mesh": {"primitive": "cube", "texture": "textures/panel.png"},
-                    "sindri.material": {"base_color": [1, 1, 1, 1], "metallic": 0.3, "roughness": 0.7, "override_factors": True},
-                    "sindri.physics3d.collider": {"pieces": [box_piece()]},
-                },
-            ))
-    return plates
+    """A solid wall: only its collider. What it looks like is in the room's own
+    model, which `art/real/station.py` builds to the same measurements."""
+    return [entity(id_, position=position,
+                   **{"sindri.physics3d.collider": {"pieces": [box_piece(size=scale)]}})]
 
 
-def handhold(id_, position, along, length=0.7):
-    """A grab bar standing a little proud of a surface, long along `along`."""
-    scale = [0.12, 0.12, 0.12]
-    scale["xyz".index(along)] = length
+def handhold(id_, position, along, wall_at, length=0.7, bar="grab-bar"):
+    """A grab bar long along `along`, its feet on the surface towards `wall_at`."""
+    x = [1.0 if axis == along else 0.0 for axis in "xyz"]
+    z = [-float(v) for v in wall_at]
+    y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]]
     return entity(
-        id_,
-        position=position,
-        scale=scale,
+        id_, position=position, rotation=turned(x, y, z),
         **{
-            "sindri.mesh": {"primitive": "cube", "texture": "textures/grip.png"},
-            "sindri.material": {"base_color": [1, 1, 1, 1], "metallic": 0.1, "roughness": 0.5,
-                                "emissive": [0.08, 0.06, 0.0], "override_factors": True},
-            "sindri.physics3d.collider": {"pieces": [box_piece()]},
+            "sindri.model": {"asset": f"models/{bar}.glb"},
+            "sindri.physics3d.collider": {"pieces": [box_piece(size=(length, 0.12, 0.12))]},
             "sindri.tags": {"tags": ["handhold"]},
         },
     )
+
+
+def turned(x, y, z):
+    """The quaternion turning the axes to `x`, `y` and `z`."""
+    m = [[x[i], y[i], z[i]] for i in range(3)]
+    w = math.sqrt(max(0.0, 1 + m[0][0] + m[1][1] + m[2][2])) / 2
+    a = math.copysign(math.sqrt(max(0.0, 1 + m[0][0] - m[1][1] - m[2][2])) / 2, m[2][1] - m[1][2])
+    b = math.copysign(math.sqrt(max(0.0, 1 - m[0][0] + m[1][1] - m[2][2])) / 2, m[0][2] - m[2][0])
+    c = math.copysign(math.sqrt(max(0.0, 1 - m[0][0] - m[1][1] + m[2][2])) / 2, m[1][0] - m[0][1])
+    if w < 1e-6:                # half a turn: the signs come from the products
+        a, b, c = abs(a), abs(b), abs(c)
+        if m[0][1] < 0:
+            b = -b
+        if m[0][2] < 0:
+            c = -c
+    return (a, b, c, w)
 
 
 def crate(id_, position, size, spin):
@@ -218,8 +136,7 @@ def crate(id_, position, size, spin):
         position=position,
         scale=(size, size, size),
         **{
-            "sindri.mesh": {"primitive": "cube", "texture": "textures/crate.png"},
-            "sindri.material": {"base_color": [1, 1, 1, 1], "metallic": 0.0, "roughness": 0.8, "override_factors": True},
+            "sindri.model": {"asset": "models/crate.glb"},
             "sindri.physics3d.collider": {"pieces": [box_piece(restitution=0.3)]},
             "sindri.physics3d.rigid_body": body("dynamic", angular=spin),
             "sindri.tags": {"tags": ["cargo"]},
@@ -227,16 +144,13 @@ def crate(id_, position, size, spin):
     )
 
 
-def lamp(id_, position, color, intensity, range_):
+def lamp(id_, position, color, intensity, range_, shade=None, rotation=(0, 0, 0, 1)):
+    """A light. The fitting it shines from is in the room's model, or `shade`."""
+    looks = {"sindri.model": {"asset": f"models/{shade}.glb"}} if shade else {}
     return entity(
-        id_,
-        position=position,
-        scale=(0.5, 0.08, 0.3),
-        **{
-            "sindri.mesh": {"primitive": "cube", "texture": "textures/panel.png"},
-            "sindri.material": {"base_color": [0.2, 0.2, 0.2, 1], "emissive": [c * 2.0 for c in color], "override_factors": True},
-            "sindri.light": {"kind": "point", "color": list(color), "intensity": intensity, "range": range_},
-        },
+        id_, position=position, rotation=rotation,
+        **looks,
+        **{"sindri.light": {"kind": "point", "color": list(color), "intensity": intensity, "range": range_}},
     )
 
 
@@ -300,7 +214,7 @@ def tether(anchor, diver):
                                    "sindri.tags": {"tags": ["tether-joint"]}}})
         out.append(entity(
             f"tether-strand-{i}", parent="tether", scale=(0.015, 0.015, segment),
-            **{"sindri.mesh": {"primitive": "cube", "texture": "textures/line.png"},
+            **{"sindri.model": {"asset": "models/tether-rope.glb"},
                "sindri.tags": {"tags": ["tether-strand"]}},
         ))
     return out
@@ -400,9 +314,9 @@ def ruined_frame():
 def wreckage():
     """Outside the hatch: the derelict, a field of debris, salvage, the stars."""
     rng = random.Random(23)
-    out = [model("stars", "stars", (0, 0, 0)),
-           model("local-star", "local-star", star_position()), ruined_frame()]
-    out.append(model("wreck", "wreck", WRECK_AT, quat((0, 1, 0), WRECK_YAW), **{
+    out = [model("local-star", "local-star", star_position()), ruined_frame(),
+           model("ruin", "ruin", (0, 0, 0))]
+    out.append(model("wreck", "derelict", WRECK_AT, quat((0, 1, 0), WRECK_YAW), **{
         "sindri.physics3d.model_collider": {"asset": "models/wreck.glb", "friction": 0.6, "restitution": 0.1,
                                             "layers": SOLID, "sensor": False},
     }))
@@ -410,7 +324,7 @@ def wreckage():
     # A red lamp still burning in the wreck, and a work light on the hatch rim.
     out.append(entity("wreck-lamp", "WreckLamp", position=(WRECK_AT[0] + 0.5, WRECK_AT[1] - 1.6, WRECK_AT[2]),
                       **{"sindri.light": {"kind": "point", "color": [1.0, 0.2, 0.1], "intensity": 1.6, "range": 7.0}}))
-    out.append(lamp("hatch-lamp", (7.0, HATCH_Y[1] + 0.3, 0.0), (0.85, 0.9, 1.0), 1.4, 9.0))
+    out.append(lamp("hatch-lamp", (LENGTH / 2 + HOLD_OFFSET + 0.7, HATCH_Y[1] + 0.25, 0.0), (0.85, 0.9, 1.0), 1.4, 9.0))
     # Debris: plates and girders drifting and turning slowly, clear of the
     # hatch and of the wreck itself.
     placed = 0
@@ -424,7 +338,7 @@ def wreckage():
         spin = [round(rng.uniform(-0.25, 0.25), 3) for _ in range(3)]
         drift = [round(rng.uniform(-0.05, 0.05), 3) for _ in range(3)]
         axis = (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))
-        out.append(model(f"debris-{placed}", kind, at, quat(axis, rng.uniform(0, 180)), **{
+        out.append(model(f"debris-{placed}", {"girder": "truss", "plate": "torn-plate"}[kind], at, quat(axis, rng.uniform(0, 180)), **{
             "sindri.physics3d.model_convex_collider": convex(kind),
             "sindri.physics3d.rigid_body": body("dynamic", linear=drift, angular=spin),
             "sindri.tags": {"tags": ["debris"]},
@@ -434,7 +348,7 @@ def wreckage():
     for i, at in enumerate(((11.5, -0.8, 0.6),
                             (WRECK_AT[0] - 5.2, WRECK_AT[1] + 1.8, WRECK_AT[2] - 1.0),
                             (WRECK_AT[0] + 1.2, WRECK_AT[1] - 0.6, WRECK_AT[2]))):
-        out.append(model(f"salvage-{i}", "canister", at, quat((1, 0, 1), 25 * i), **{
+        out.append(model(f"salvage-{i}", "salvage-flask", at, quat((1, 0, 1), 25 * i), **{
             "sindri.physics3d.model_convex_collider": convex("canister", 0.3),
             "sindri.physics3d.rigid_body": body("dynamic", angular=(0.0, 0.15, 0.05)),
             "sindri.tags": {"tags": ["salvage"]},
@@ -462,7 +376,7 @@ def wreckage():
             f"shuttle-fittings-light-{index}", "Shuttle work light",
             parent="shuttle", position=(x, 6.72, 5.0),
             **{"sindri.light": {"kind": "point", "color": [1.0, 0.79, 0.53],
-                               "intensity": 2.1, "range": 3.8}},
+                               "intensity": 6.0, "range": 7.0}},
         ))
     out += shuttle_parts()
     out.append(entity("salvage", "Salvage", **{
@@ -543,46 +457,33 @@ def door(id_, x):
     """A sliding pressure door filling the opening at `x`; scripts move it."""
     return entity(
         id_, position=(x, (DECK + DOOR_TOP) / 2, sum(DOOR_Z) / 2),
-        scale=(0.15, DOOR_TOP - DECK, DOOR_Z[1] - DOOR_Z[0]),
         **{
-            "sindri.mesh": {"primitive": "cube", "texture": "textures/door.png"},
-            "sindri.material": {"base_color": [1, 1, 1, 1], "metallic": 0.4, "roughness": 0.5, "override_factors": True},
-            "sindri.physics3d.collider": {"pieces": [box_piece()]},
+            "sindri.model": {"asset": "models/door.glb"},
+            "sindri.physics3d.collider": {"pieces": [
+                box_piece(size=(0.15, DOOR_TOP - DECK, DOOR_Z[1] - DOOR_Z[0]))]},
         },
     )
 
 
-def panel(id_, position):
-    """An airlock control: a lit plate the diver presses E at."""
+def panel(id_, position, facing, size=1.0):
+    """An airlock control: a lit button the diver presses E at, turned `facing`
+    degrees about the vertical from looking along +Z."""
     return entity(
-        id_, position=position, scale=(0.08, 0.3, 0.22),
-        **{
-            "sindri.mesh": {"primitive": "cube", "texture": "textures/panel.png"},
-            "sindri.material": {"base_color": [0.15, 0.2, 0.18, 1], "emissive": [0.2, 0.9, 0.5],
-                                "override_factors": True},
-            "sindri.tags": {"tags": ["airlock-panel"]},
-        },
+        id_, position=position, rotation=quat((0, 1, 0), facing), scale=(size, size, size),
+        **{"sindri.model": {"asset": "models/keypad.glb"}, "sindri.tags": {"tags": ["airlock-panel"]}},
     )
 
 
-def furniture(id_, lo, hi, color, emissive=(0, 0, 0)):
-    """A solid piece of the cabin's fittings."""
+def furniture(id_, lo, hi):
+    """A solid piece of the cabin's fittings; the refuge's model draws it."""
     centre = tuple((a + b) / 2 for a, b in zip(lo, hi))
-    size = tuple(b - a for a, b in zip(lo, hi))
-    return entity(
-        id_, position=centre, scale=size,
-        **{
-            "sindri.mesh": {"primitive": "cube", "texture": "textures/panel.png"},
-            "sindri.material": {"base_color": [*color, 1.0], "emissive": list(emissive),
-                                "metallic": 0.2, "roughness": 0.7, "override_factors": True},
-            "sindri.physics3d.collider": {"pieces": [box_piece()]},
-        },
-    )
+    return entity(id_, position=centre, **{"sindri.physics3d.collider": {"pieces": [
+        box_piece(size=tuple(b - a for a, b in zip(lo, hi)))]}})
 
 
 def ship():
     """The cabin and the airlock chamber, aft of the hold."""
-    out = []
+    out = [model("refuge", "refuge", (0, 0, 0))]
     w = WALL
     (cx0, cy0, cz0), (cx1, cy1, cz1) = CHAMBER
     # The chamber: deck, overhead and two side walls; the bulkheads close its ends.
@@ -604,11 +505,9 @@ def ship():
     out += slab("cabin-aft", (kx0 - w, ky0 - w, kz0 - w), (kx0, ky1 + w, kz1 + w))
     # Fittings: a bunk along the port side, a console and the oxygen recycler.
     out += [
-        furniture("bunk", (kx0, DECK, kz0), (kx0 + 2.0, DECK + 0.55, kz0 + 0.8), (0.35, 0.4, 0.5)),
-        furniture("console", (kx0 + 3.5, DECK, kz0), (kx0 + 4.7, DECK + 1.0, kz0 + 0.6),
-                  (0.25, 0.28, 0.3), (0.05, 0.25, 0.35)),
-        furniture("recycler", (kx0, DECK, kz1 - 0.9), (kx0 + 0.9, DECK + 1.8, kz1),
-                  (0.4, 0.42, 0.38), (0.4, 0.08, 0.02)),
+        furniture("bunk", (kx0, DECK, kz0), (kx0 + 2.0, DECK + 0.55, kz0 + 0.8)),
+        furniture("console", (kx0 + 3.5, DECK, kz0), (kx0 + 4.7, DECK + 1.0, kz0 + 0.6)),
+        furniture("recycler", (kx0, DECK, kz1 - 0.9), (kx0 + 0.9, DECK + 1.8, kz1)),
     ]
     out[-1]["name"] = "Recycler"
     # Doors, the airlock and its controls: one in the chamber and one by each door.
@@ -617,7 +516,7 @@ def ship():
         door("outer-door", cx1 + w / 2),
         entity("airlock", "Airlock", **{
             "sindri.script": {"source": "scripts/airlock.decay", "script": "Airlock"}}),
-        panel("airlock-panel", ((cx0 + cx1) / 2, -1.1, cz1 - 0.05)),
+        panel("airlock-panel", ((cx0 + cx1) / 2, -1.1, cz1 - 0.06), 180),
         # The chamber's own display, above its panel: pressure, the doors and
         # what the airlock is doing, read on the wall rather than the screen.
         entity("airlock-display", "airlock-display", position=((cx0 + cx1) / 2, -0.55, cz1 - 0.06),
@@ -625,8 +524,8 @@ def ship():
                **{"sindri.text": {"text": "", "anchor": "center", "color": [0.55, 1.0, 0.7, 1.0],
                                   "font": "fonts/ChakraPetch-Regular.ttf", "font_size": 0.07,
                                   "line_height": 0.085, "layer": 30, "follow_rotation": True}}),
-        panel("cabin-panel", (kx1 - 0.05, -1.1, DOOR_Z[1] + 0.3)),
-        panel("hold-panel", (cx1 + w + 0.05, -1.1, DOOR_Z[0] - 0.3)),
+        panel("cabin-panel", (kx1 - 0.04, -1.1, DOOR_Z[1] + 0.215), -90, 0.75),
+        panel("hold-panel", (cx1 + w + 0.05, -1.1, DOOR_Z[0] - 0.3), 90),
         zone("cabin-zone", CABIN),
         # The chamber's air and gravity reach through the inner doorway to the
         # cabin's, so walking between them never passes through neither.
@@ -645,6 +544,18 @@ def ship():
     return out
 
 
+# How much light each room's picture stands for, as `rooms_light.py` says.
+ROOM_LIGHT = {"cabin": 0.998, "chamber": 1.8, "ruin": 0.8}
+
+
+def room(id_, picture, bounds):
+    """The box a room's picture is reflected in, a little beyond its walls."""
+    lo, hi = bounds
+    return entity(id_, position=tuple((a + b) / 2 for a, b in zip(lo, hi)), **{"sindri.room_reflection": {
+        "texture": f"textures/{picture}-light.jpg", "size": [round(b - a + 0.3, 4) for a, b in zip(lo, hi)],
+        "intensity": ROOM_LIGHT[picture], "fade": 0.15}})
+
+
 def yaw_quat(radians):
     return (0.0, math.sin(radians / 2), 0.0, math.cos(radians / 2))
 
@@ -656,18 +567,26 @@ def scene():
     entities = [
         entity("physics", "Physics", **{"sindri.physics3d.world": {"gravity": [0, 0, 0]}}),
         entity("environment", "Environment", **{"sindri.environment": {
-            "background": [0.004, 0.005, 0.009, 1.0],
-            "ambient_color": [0.55, 0.65, 0.85],
-            # A small fill preserves silhouettes without washing out shadows.
-            "ambient_intensity": 0.035,
-            "bloom": {"enabled": True, "intensity": 0.6, "knee": 0.2, "passes": 4, "threshold": 0.8},
+            "background": [0.0, 0.0, 0.0, 1.0],
+            # What fills the shadows is the sky and the rooms' own pictures.
+            "ambient_intensity": 0.02,
+            "ambient_occlusion": {"enabled": True, "screen_space": True, "radius": 0.45, "strength": 0.9},
+            "bloom": {"enabled": True, "intensity": 0.10, "knee": 0.5, "passes": 5, "threshold": 1.2},
+            "post_process": {"hdr": True, "antialias": True, "tone_mapping": "agx", "exposure": 1.0,
+                             "contrast": 1.3, "saturation": 1.05, "vignette": 0.22},
             # A near star: hard light and hard shadow, the way sunlight is in vacuum.
-            "shadows": {"enabled": True, "map_size": 2048, "distance": 40.0, "bias": 0.002},
+            "shadows": {"enabled": True, "map_size": 2048, "distance": 40.0, "bias": 0.0015, "softness": 0.8},
         }}),
         entity("sun", "Starlight", rotation=STAR_ROTATION,
-               **{"sindri.light": {"kind": "directional", "color": [1.0, 0.96, 0.9], "intensity": 1.3}}),
+               **{"sindri.light": {"kind": "directional", "color": [1.0, 0.95, 0.88], "intensity": 3.4}}),
+        entity("sky", "Sky", **{"sindri.sky": {"texture": "textures/sky.jpg", "intensity": 1.0}}),
+        # What each room's surfaces reflect, pictured by `art/real/rooms_light.py`.
+        room("cabin-reflection", "cabin", CABIN),
+        room("chamber-reflection", "chamber", CHAMBER),
+        room("ruin-reflection", "ruin", ((HOLD_OFFSET - half_l, -half_h, -half_w), (HOLD_OFFSET + half_l, half_h, half_w))),
     ]
     # The hold's six walls.
+    first_part = len(entities)
     # The aft bulkhead, with the airlock's outer door through it.
     entities += wall_with_door("aft-bulkhead", (-half_l - WALL, -half_h - WALL, -half_w - WALL),
                                (-half_l, half_h + WALL, half_w + WALL))
@@ -680,9 +599,9 @@ def scene():
     entities += wall("starboard-wall", (0, 0, half_w + t), (outer_l, outer_h, WALL))
     entities += [
         # Handholds: one on each bulkhead at the diver's height, and a run down each side.
-        handhold("start-hold", (-half_l + 0.12, 0, 0), "z"),
+        handhold("start-hold", (-half_l + 0.12, 0, 0), "z", (-1, 0, 0)),
         # A safety bar across the open hatch: the last thing to hold before outside.
-        handhold("far-hold", (half_l - 0.12, 0, 0), "z", HATCH_Z[1] - HATCH_Z[0]),
+        handhold("far-hold", (half_l - 0.12, 0, 0), "z", (1, 0, 0), HATCH_Z[1] - HATCH_Z[0], "grab-rail"),
     ]
     entities[-2]["name"] = "StartHold"
     entities[-1]["name"] = "FarHold"
@@ -691,9 +610,9 @@ def scene():
     # stopping dead against it.
     del entities[-1]["components"]["sindri.physics3d.collider"]
     for i, x in enumerate((-4.0, 0.0, 4.0)):
-        entities.append(handhold(f"port-hold-{i}", (x, 0.6, -half_w + 0.12), "x"))
-        entities.append(handhold(f"starboard-hold-{i}", (x, -0.6, half_w - 0.12), "x"))
-        entities.append(handhold(f"overhead-hold-{i}", (x + 2.0, half_h - 0.12, 0), "z"))
+        entities.append(handhold(f"port-hold-{i}", (x, 0.6, -half_w + 0.12), "x", (0, 0, -1)))
+        entities.append(handhold(f"starboard-hold-{i}", (x, -0.6, half_w - 0.12), "x", (0, 0, 1)))
+        entities.append(handhold(f"overhead-hold-{i}", (x + 2.0, half_h - 0.12, 0), "z", (0, 1, 0)))
     # Loose cargo, drifting and turning slowly, clear of the hold's centre line.
     entities += [
         crate("crate-a", (-1.5, 1.4, 1.3), 0.8, (0.05, 0.12, 0.0)),
@@ -703,11 +622,11 @@ def scene():
     # Work lamps along the overhead, and the emergency light over the forward bulkhead.
     for i, x in enumerate((-4.5, 0.0, 4.5)):
         entities.append(lamp(f"lamp-{i}", (x, half_h - 0.05, 0), (1.0, 0.86, 0.66), 1.4, 7.0))
-    entities.append(lamp("emergency", (half_l - 0.05, 1.8, 0), (1.0, 0.12, 0.08), 1.6, 6.0))
-    entities[-1]["transform_3d"]["scale"] = [0.08, 0.3, 0.5]
+    entities.append(lamp("emergency", (half_l - 0.05, 1.8, 0), (1.0, 0.12, 0.08), 1.6, 6.0, "beacon",
+                         quat((0, 0, 1), -90)))
     # The old cargo hold is a separate, unpressurized piece of the ruin. Its
     # walls and fittings move together, leaving open space beyond the airlock.
-    for part in entities[3:]:
+    for part in entities[first_part:]:
         if "transform_3d" in part:
             part["transform_3d"]["position"][0] += HOLD_OFFSET
     entities += ship()
@@ -717,9 +636,7 @@ def scene():
         entities.append(entity(
             f"ruin-cable-{index}", "Severed service cable",
             position=(-4.9, y, z), scale=(5.0, 0.12, 0.12),
-            **{"sindri.mesh": {"primitive": "cube", "texture": "textures/line.png"},
-               "sindri.material": {"base_color": [0.25, 0.21, 0.17, 1.0],
-                                   "metallic": 0.35, "roughness": 0.8, "override_factors": True}},
+            **{"sindri.model": {"asset": "models/service-cable.glb"}},
         ))
     # The guide line: a service cable still strung from the refuge's outer door
     # frame into the ruin's, at hand height beside the doorway. With no
@@ -730,19 +647,17 @@ def scene():
     entities.append(entity(
         "guide-cable", "Guide cable", position=((start + end) / 2, DOOR_TOP - 0.3, door_z),
         scale=(end - start, 0.07, 0.07),
-        **{"sindri.mesh": {"primitive": "cube", "texture": "textures/line.png"},
-           "sindri.material": {"base_color": [0.9, 0.7, 0.2, 1.0], "emissive": [0.12, 0.08, 0.0],
-                               "metallic": 0.3, "roughness": 0.6, "override_factors": True},
+        **{"sindri.model": {"asset": "models/guide-rope.glb"},
            "sindri.tags": {"tags": ["cable"]}},
     ))
     # Alarm beacons: red lights flashing through the refuge and the ruin, so the
     # opening reads as a disaster that only just happened (`scripts/alarm.decay`).
     # The renderer keeps the eight lights that light the camera's position
     # most, so the helmet lamp stays lit however many alarms flash elsewhere.
-    for index, at in enumerate(((-13.0, 0.0, 0.7), (-8.5, -0.2, 1.5), (-7.25, 0.3, 2.7),
-                                (0.5, 2.35, -2.3), (6.5, 2.35, 2.3), (11.0, 2.35, -2.3))):
-        beacon = lamp(f"alarm-{index}", at, (1.0, 0.08, 0.04), 3.0, 7.0)
-        beacon["transform_3d"]["scale"] = [0.18, 0.12, 0.18]
+    for index, at in enumerate(((-13.0, 0.03, 0.3), (-8.9, -0.17, 1.0), (-7.25, 0.38, 2.6),
+                                (0.5, 2.43, -2.2), (6.5, 2.43, 2.2), (11.0, 2.43, -2.2))):
+        beacon = lamp(f"alarm-{index}", at, (1.0, 0.08, 0.04), 3.0, 7.0, "beacon",
+                      quat((1, 0, 0), 180 if index == 2 else 0))
         beacon["components"]["sindri.tags"] = {"tags": ["alarm"]}
         entities.append(beacon)
     entities.append(entity("alarms", "Alarms",
@@ -769,8 +684,8 @@ def scene():
     )
     helmet = entity(
         "helmet-lamp", "HelmetLamp", parent="eye", position=(0.15, 0.1, 0),
-        **{"sindri.light": {"kind": "spot", "color": [0.9, 0.95, 1.0], "intensity": 2.5, "range": 14.0,
-                            "inner_angle": 0.25, "outer_angle": 0.5}},
+        **{"sindri.light": {"kind": "spot", "color": [0.9, 0.95, 1.0], "intensity": 5.5, "range": 24.0,
+                            "inner_angle": 0.08, "outer_angle": 0.56}},
     )
     entities += [diver, eye, helmet]
     # The diver's own left forearm, held up in view, and the wrist display on it:
@@ -779,9 +694,9 @@ def scene():
     # readout floats just in front of the screen so the screen never hides it.
     # The rest of the diver's body hangs from the neck, posed by the diver
     # script: upright with the heading aboard, following the view in free fall.
-    entities.append(model("diver-body", "body", (0, EYE_HEIGHT - 0.1, 0), parent="diver"))
+    entities.append(model("diver-body", "suit", (0, EYE_HEIGHT - 0.1, 0), parent="diver"))
     entities[-1]["name"] = "DiverBody"
-    entities.append(model("forearm", "forearm", (-0.26, -0.3, -0.5), parent="eye",
+    entities.append(model("forearm", "suit-forearm", (-0.26, -0.3, -0.5), parent="eye",
                           rotation=quat((1.0, -0.35, 0.0), 38)))
     entities[-1]["transform_3d"]["scale"] = [0.7, 0.7, 0.7]
     # The readout lies on the wrist screen's face: a child of the forearm, laid
@@ -800,17 +715,16 @@ def scene():
     # guide cable, inside the ruin, and out by the wreck.
     for index, at in enumerate(((-4.4, -0.45, 1.25), (1.0, -0.3, 0.8), (7.5, 1.2, -1.2),
                                 (15.0, 0.4, 1.6))):
-        entities.append(model(f"oxygen-{index}", "oxygen-canister", at,
+        entities.append(model(f"oxygen-{index}", "oxygen-bottle", at,
                               rotation=quat((1.0, 0.0, 0.6), 25 + index * 40),
                               **{"sindri.tags": {"tags": ["oxygen"]}}))
     entities += tether((-half_l + 0.12 + HOLD_OFFSET, 0, 0), (-half_l + 0.7 + HOLD_OFFSET, 0, 0))
     # A stanchion part way down the hold, for the tether to catch on.
     entities.append(entity(
-        "stanchion", "Stanchion", position=(-2.5 + HOLD_OFFSET, 0, 1.1), scale=(0.35, HEIGHT, 0.35),
+        "stanchion", "Stanchion", position=(-2.5 + HOLD_OFFSET, 0, 1.1),
         **{
-            "sindri.mesh": {"primitive": "cube", "texture": "textures/grip.png"},
-            "sindri.material": {"base_color": [0.55, 0.55, 0.55, 1], "metallic": 0.4, "roughness": 0.6, "override_factors": True},
-            "sindri.physics3d.collider": {"pieces": [box_piece()]},
+            "sindri.model": {"asset": "models/stanchion.glb"},
+            "sindri.physics3d.collider": {"pieces": [box_piece(size=(0.35, HEIGHT, 0.35))]},
         },
     ))
     # The HUD: a reticle, the propellant gauge and a prompt for what can be grabbed.
@@ -829,11 +743,6 @@ def scene():
 
 def main():
     (ASSETS / "textures").mkdir(parents=True, exist_ok=True)
-    panel_texture(ASSETS / "textures" / "panel.png")
-    grip_texture(ASSETS / "textures" / "grip.png")
-    crate_texture(ASSETS / "textures" / "crate.png")
-    line_texture(ASSETS / "textures" / "line.png")
-    door_texture(ASSETS / "textures" / "door.png")
     (ASSETS / "hold.scene").write_text(json.dumps(scene(), indent=2) + "\n")
 
 

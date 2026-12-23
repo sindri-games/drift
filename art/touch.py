@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """DRIFT's on-screen controls, for a phone held sideways. `hold.py` adds them.
 
-Always shown: a move stick on the left half, a view stick on the right half
-(an invisible pad whose drag `Ui.drag` reads), roll buttons, and Action (the
-context key), Jump (up in space) and Crouch (down in space). `scripts/touch.decay` reads them into the `Controls` state.
+Shown until a key or a captured mouse is used, and again at the next touch: a
+move stick on the left half, a view stick on the right half (an invisible pad
+whose drag `Ui.drag` reads), roll buttons, and Action (the context key), Jump
+(up in space) and Crouch (down in space). `scripts/touch.decay` reads them into
+the `Controls` state.
 """
 
 # What each button does, where it sits from its corner, and its words.

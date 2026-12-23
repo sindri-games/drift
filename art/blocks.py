@@ -18,9 +18,11 @@ import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "real"))
+import surfaces  # noqa: E402
 from glb import Material, Mesh  # noqa: E402
 from block_models import texture_slots, write_models  # noqa: E402
 
@@ -247,67 +249,36 @@ def main():
     write_block_assets()
 
 
-def png_bytes(image):
+def jpeg_bytes(image):
     blob = io.BytesIO()
-    image.save(blob, format="PNG", optimize=True)
+    image.save(blob, format="JPEG", quality=90, optimize=True)
     return blob.getvalue()
 
 
-def enamel_wear():
-    """Quiet paint variation, scuffed metal grains and darkened seams."""
-    coat = fractal(177, ((32, 0.62), (12, 0.26), (3, 0.12)))
-    coat = coat.point(lambda value: 222 + value // 9)
-    shading = edge_mask(16).point(lambda value: value // 16)
-    coat = ImageChops.subtract(coat, shading)
-    draw = ImageDraw.Draw(coat)
-    rng = random.Random(98)
-    for _ in range(27):
-        x, y = rng.randrange(SIZE), rng.randrange(SIZE)
-        draw.line((x, y, x + rng.randint(2, 8), y - 1), fill=rng.randint(211, 246))
-    return coat.convert("RGB")
-
-
 def surface_maps():
-    """Five finishes with tangent-space normals and glTF packed surface data."""
+    """The scanned paint and steel the rest of DRIFT is made of (`art/real`),
+    cut to the half metre a block's face is, from where they are most even: a
+    face repeats on every block, and one memorable chip would show it."""
     result = {}
-    # Height amplitude controls the strength of the microrelief. The packed
-    # green channel modulates roughness and blue modulates metalness.
-    for finish, seed, strength, low, span, metal in (
-        ("enamel", 34, 0.0065, 176, 77, 255),
-        ("brushed", 35, 0.009, 139, 114, 255),
-        ("primer", 36, 0.004, 191, 61, 238),
-        ("ceramic", 37, 0.003, 192, 60, 255),
-        ("lens", 38, 0.0018, 204, 50, 255),
-    ):
-        grain = fractal(seed, ((16, 0.45), (5, 0.40), (2, 0.15)))
-        wear = noise(seed + 200, 28)
-        if finish in ("enamel", "brushed"):
-            draw = ImageDraw.Draw(grain)
-            rng = random.Random(seed)
-            for _ in range(56 if finish == "brushed" else 24):
-                x, y = rng.randrange(SIZE), rng.randrange(SIZE)
-                draw.line((x, y, x + rng.randint(2, 14), y), fill=rng.randint(70, 115))
-        height = grain.load()
-        variation = wear.load()
-        normals, packed = [], []
-        for y in range(SIZE):
-            for x in range(SIZE):
-                # Nearest neighbors wrap with the sampler at the UV seam.
-                du = (height[(x + 1) % SIZE, y] - height[(x - 1) % SIZE, y]) * strength
-                dv = (height[x, (y + 1) % SIZE] - height[x, (y - 1) % SIZE]) * strength
-                length = math.hypot(du, dv, 1)
-                normals.append(tuple(round(127.5 * (1 + n / length)) for n in (-du, -dv, 1)))
-                roughness = low + span * variation[x, y] // 255
-                packed.append((255, roughness, metal))
-        normal = Image.new("RGB", (SIZE, SIZE))
-        normal.putdata(normals)
-        material = Image.new("RGB", (SIZE, SIZE))
-        material.putdata(packed)
-        result[finish] = {
-            "normalTexture": png_bytes(normal),
-            "metallicRoughnessTexture": png_bytes(material),
-        }
-    result["enamel"]["baseColorTexture"] = png_bytes(enamel_wear())
+    for finish, surface, metres in (("enamel", surfaces.paint, 1.9), ("brushed", surfaces.steel, 0.9)):
+        maps = {kind: Image.open(io.BytesIO(data)).convert("RGB") for kind, data in surface().items()}
+        cell = round(surfaces.SIZE * 0.5 / metres)
+        shine = maps["orm"].split()[2]
+        grey = maps["colour"].convert("L")
+
+        def unevenness(corner):
+            box = (*corner, corner[0] + cell, corner[1] + cell)
+            chips = ImageStat.Stat(shine.crop(box)).mean[0] if finish == "enamel" else 0
+            return chips + ImageStat.Stat(grey.crop(box)).stddev[0]
+
+        steps = range(0, surfaces.SIZE - cell, 24)
+        x, y = min(((x, y) for x in steps for y in steps), key=unevenness)
+        cut = {kind: picture.crop((x, y, x + cell, y + cell)).resize((256, 256), Image.LANCZOS)
+               for kind, picture in maps.items()}
+        result[finish] = {"baseColorTexture": jpeg_bytes(cut["colour"]), "normalTexture": jpeg_bytes(cut["normal"]),
+                          "metallicRoughnessTexture": jpeg_bytes(cut["orm"])}
+    result["primer"] = result["ceramic"] = result["enamel"]
+    result["lens"] = result["brushed"]
     return result
 
 

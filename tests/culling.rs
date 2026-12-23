@@ -103,7 +103,7 @@ fn facing_aft_in_the_cabin_draws_neither_the_hold_nor_the_wreckage() {
     game.wait(0.3);
     let (forward, authored) = drawn(&mut game);
     assert!(
-        authored > 150,
+        authored > 100,
         "the ship and the wreckage: {authored} pieces"
     );
     // Culling is by the view's frustum, not by what walls hide: looking

@@ -59,29 +59,40 @@
       "components": {
         "sindri.environment": {
           "background": [
-            0.004,
-            0.005,
-            0.009,
+            0.0,
+            0.0,
+            0.0,
             1.0
           ],
-          "ambient_color": [
-            0.55,
-            0.65,
-            0.85
-          ],
-          "ambient_intensity": 0.035,
+          "ambient_intensity": 0.02,
+          "ambient_occlusion": {
+            "enabled": true,
+            "screen_space": true,
+            "radius": 0.45,
+            "strength": 0.9
+          },
           "bloom": {
             "enabled": true,
-            "intensity": 0.6,
-            "knee": 0.2,
-            "passes": 4,
-            "threshold": 0.8
+            "intensity": 0.1,
+            "knee": 0.5,
+            "passes": 5,
+            "threshold": 1.2
+          },
+          "post_process": {
+            "hdr": true,
+            "antialias": true,
+            "tone_mapping": "agx",
+            "exposure": 1.0,
+            "contrast": 1.3,
+            "saturation": 1.05,
+            "vignette": 0.22
           },
           "shadows": {
             "enabled": true,
             "map_size": 2048,
             "distance": 40.0,
-            "bias": 0.002
+            "bias": 0.0015,
+            "softness": 0.8
           }
         }
       }
@@ -112,21 +123,21 @@
           "kind": "directional",
           "color": [
             1.0,
-            0.96,
-            0.9
+            0.95,
+            0.88
           ],
-          "intensity": 1.3
+          "intensity": 3.4
         }
       }
     },
     {
-      "id": "aft-bulkhead-port-0-0",
-      "name": "aft-bulkhead-port-0-0",
+      "id": "sky",
+      "name": "Sky",
       "transform_3d": {
         "position": [
-          -2.2,
-          -1.45,
-          -1.95
+          0,
+          0,
+          0
         ],
         "rotation": [
           0,
@@ -135,36 +146,151 @@
           1
         ],
         "scale": [
-          0.4,
-          2.9,
-          1.9
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
+        "sindri.sky": {
+          "texture": "textures/sky.jpg",
+          "intensity": 1.0
+        }
+      }
+    },
+    {
+      "id": "cabin-reflection",
+      "name": "cabin-reflection",
+      "transform_3d": {
+        "position": [
+          -13.0,
+          -1.2,
+          0.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sindri.room_reflection": {
+          "texture": "textures/cabin-light.jpg",
+          "size": [
+            6.3,
+            2.9,
+            3.7
           ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
+          "intensity": 0.998,
+          "fade": 0.15
+        }
+      }
+    },
+    {
+      "id": "chamber-reflection",
+      "name": "chamber-reflection",
+      "transform_3d": {
+        "position": [
+          -8.5,
+          -1.3,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sindri.room_reflection": {
+          "texture": "textures/chamber-light.jpg",
+          "size": [
+            2.5,
+            2.7,
+            2.1
+          ],
+          "intensity": 1.8,
+          "fade": 0.15
+        }
+      }
+    },
+    {
+      "id": "ruin-reflection",
+      "name": "ruin-reflection",
+      "transform_3d": {
+        "position": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sindri.room_reflection": {
+          "texture": "textures/ruin-light.jpg",
+          "size": [
+            14.3,
+            5.3,
+            5.3
+          ],
+          "intensity": 0.8,
+          "fade": 0.15
+        }
+      }
+    },
+    {
+      "id": "aft-bulkhead-port",
+      "name": "aft-bulkhead-port",
+      "transform_3d": {
+        "position": [
+          -2.2,
+          0.0,
+          -1.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  2.9,
+                  1.9
                 ]
               },
               "offset": [
@@ -191,225 +317,12 @@
       }
     },
     {
-      "id": "aft-bulkhead-port-0-1",
-      "name": "aft-bulkhead-port-0-1",
+      "id": "aft-bulkhead-starboard",
+      "name": "aft-bulkhead-starboard",
       "transform_3d": {
         "position": [
           -2.2,
-          -1.45,
-          -0.05
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.4,
-          2.9,
-          1.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "aft-bulkhead-port-1-0",
-      "name": "aft-bulkhead-port-1-0",
-      "transform_3d": {
-        "position": [
-          -2.2,
-          1.45,
-          -1.95
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.4,
-          2.9,
-          1.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "aft-bulkhead-port-1-1",
-      "name": "aft-bulkhead-port-1-1",
-      "transform_3d": {
-        "position": [
-          -2.2,
-          1.45,
-          -0.05
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          0.4,
-          2.9,
-          1.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "aft-bulkhead-starboard-0-0",
-      "name": "aft-bulkhead-starboard-0-0",
-      "transform_3d": {
-        "position": [
-          -2.2,
-          -1.45,
+          0.0,
           2.5
         ],
         "rotation": [
@@ -419,107 +332,21 @@
           1
         ],
         "scale": [
-          0.4,
-          2.9,
-          0.8
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "aft-bulkhead-starboard-1-0",
-      "name": "aft-bulkhead-starboard-1-0",
-      "transform_3d": {
-        "position": [
-          -2.2,
-          1.45,
-          2.5
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          0.4,
-          2.9,
-          0.8
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  2.9,
+                  0.4
                 ]
               },
               "offset": [
@@ -546,8 +373,8 @@
       }
     },
     {
-      "id": "aft-bulkhead-lintel-0-0",
-      "name": "aft-bulkhead-lintel-0-0",
+      "id": "aft-bulkhead-lintel",
+      "name": "aft-bulkhead-lintel",
       "transform_3d": {
         "position": [
           -2.2,
@@ -561,36 +388,21 @@
           1
         ],
         "scale": [
-          0.4,
-          3.4,
-          1.2
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  1.7,
+                  0.6
                 ]
               },
               "offset": [
@@ -617,8 +429,8 @@
       }
     },
     {
-      "id": "aft-bulkhead-sill-0-0",
-      "name": "aft-bulkhead-sill-0-0",
+      "id": "aft-bulkhead-sill",
+      "name": "aft-bulkhead-sill",
       "transform_3d": {
         "position": [
           -2.2,
@@ -632,36 +444,21 @@
           1
         ],
         "scale": [
-          0.4,
-          0.4,
-          1.2
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  0.2,
+                  0.6
                 ]
               },
               "offset": [
@@ -688,12 +485,12 @@
       }
     },
     {
-      "id": "forward-bulkhead-port-0-0",
-      "name": "forward-bulkhead-port-0-0",
+      "id": "forward-bulkhead-port",
+      "name": "forward-bulkhead-port",
       "transform_3d": {
         "position": [
           12.2,
-          -1.45,
+          0.0,
           -2.2
         ],
         "rotation": [
@@ -703,107 +500,21 @@
           1
         ],
         "scale": [
-          0.4,
-          2.9,
-          1.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "forward-bulkhead-port-1-0",
-      "name": "forward-bulkhead-port-1-0",
-      "transform_3d": {
-        "position": [
-          12.2,
-          1.45,
-          -2.2
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          0.4,
-          2.9,
-          1.4
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  2.9,
+                  0.7
                 ]
               },
               "offset": [
@@ -830,12 +541,12 @@
       }
     },
     {
-      "id": "forward-bulkhead-starboard-0-0",
-      "name": "forward-bulkhead-starboard-0-0",
+      "id": "forward-bulkhead-starboard",
+      "name": "forward-bulkhead-starboard",
       "transform_3d": {
         "position": [
           12.2,
-          -1.45,
+          0.0,
           2.2
         ],
         "rotation": [
@@ -845,107 +556,21 @@
           1
         ],
         "scale": [
-          0.4,
-          2.9,
-          1.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "forward-bulkhead-starboard-1-0",
-      "name": "forward-bulkhead-starboard-1-0",
-      "transform_3d": {
-        "position": [
-          12.2,
-          1.45,
-          2.2
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          0.4,
-          2.9,
-          1.4
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  2.9,
+                  0.7
                 ]
               },
               "offset": [
@@ -972,8 +597,8 @@
       }
     },
     {
-      "id": "forward-bulkhead-top-0-0",
-      "name": "forward-bulkhead-top-0-0",
+      "id": "forward-bulkhead-top",
+      "name": "forward-bulkhead-top",
       "transform_3d": {
         "position": [
           12.2,
@@ -987,36 +612,21 @@
           1
         ],
         "scale": [
-          0.4,
-          1.4,
-          3.0
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  0.7,
+                  1.5
                 ]
               },
               "offset": [
@@ -1043,8 +653,8 @@
       }
     },
     {
-      "id": "forward-bulkhead-bottom-0-0",
-      "name": "forward-bulkhead-bottom-0-0",
+      "id": "forward-bulkhead-bottom",
+      "name": "forward-bulkhead-bottom",
       "transform_3d": {
         "position": [
           12.2,
@@ -1058,36 +668,21 @@
           1
         ],
         "scale": [
-          0.4,
-          1.4,
-          3.0
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  0.7,
+                  1.5
                 ]
               },
               "offset": [
@@ -1114,13 +709,13 @@
       }
     },
     {
-      "id": "deck-0-0",
-      "name": "deck-0-0",
+      "id": "deck",
+      "name": "deck",
       "transform_3d": {
         "position": [
-          -1.1666999999999996,
+          5.0,
           -2.7,
-          -1.45
+          0
         ],
         "rotation": [
           0,
@@ -1129,36 +724,21 @@
           1
         ],
         "scale": [
-          2.4667,
-          0.4,
-          2.9
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  7.4,
+                  0.2,
+                  2.9
                 ]
               },
               "offset": [
@@ -1185,794 +765,13 @@
       }
     },
     {
-      "id": "deck-0-1",
-      "name": "deck-0-1",
+      "id": "overhead",
+      "name": "overhead",
       "transform_3d": {
         "position": [
-          -1.1666999999999996,
-          -2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-1-0",
-      "name": "deck-1-0",
-      "transform_3d": {
-        "position": [
-          1.2999999999999998,
-          -2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-1-1",
-      "name": "deck-1-1",
-      "transform_3d": {
-        "position": [
-          1.2999999999999998,
-          -2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-2-0",
-      "name": "deck-2-0",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          -2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-2-1",
-      "name": "deck-2-1",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          -2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-3-0",
-      "name": "deck-3-0",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          -2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-3-1",
-      "name": "deck-3-1",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          -2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-4-0",
-      "name": "deck-4-0",
-      "transform_3d": {
-        "position": [
-          8.7,
-          -2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-4-1",
-      "name": "deck-4-1",
-      "transform_3d": {
-        "position": [
-          8.7,
-          -2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-5-0",
-      "name": "deck-5-0",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          -2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "deck-5-1",
-      "name": "deck-5-1",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          -2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-0-0",
-      "name": "overhead-0-0",
-      "transform_3d": {
-        "position": [
-          -1.1666999999999996,
+          5.0,
           2.7,
-          -1.45
+          0
         ],
         "rotation": [
           0,
@@ -1981,36 +780,21 @@
           1
         ],
         "scale": [
-          2.4667,
-          0.4,
-          2.9
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  7.4,
+                  0.2,
+                  2.9
                 ]
               },
               "offset": [
@@ -2037,793 +821,12 @@
       }
     },
     {
-      "id": "overhead-0-1",
-      "name": "overhead-0-1",
+      "id": "port-wall",
+      "name": "port-wall",
       "transform_3d": {
         "position": [
-          -1.1666999999999996,
-          2.7,
-          1.45
-        ],
-        "rotation": [
+          5.0,
           0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-1-0",
-      "name": "overhead-1-0",
-      "transform_3d": {
-        "position": [
-          1.2999999999999998,
-          2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-1-1",
-      "name": "overhead-1-1",
-      "transform_3d": {
-        "position": [
-          1.2999999999999998,
-          2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-2-0",
-      "name": "overhead-2-0",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-2-1",
-      "name": "overhead-2-1",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-3-0",
-      "name": "overhead-3-0",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-3-1",
-      "name": "overhead-3-1",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-4-0",
-      "name": "overhead-4-0",
-      "transform_3d": {
-        "position": [
-          8.7,
-          2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-4-1",
-      "name": "overhead-4-1",
-      "transform_3d": {
-        "position": [
-          8.7,
-          2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-5-0",
-      "name": "overhead-5-0",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          2.7,
-          -1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "overhead-5-1",
-      "name": "overhead-5-1",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          2.7,
-          1.45
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          0.4,
-          2.9
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-0-0",
-      "name": "port-wall-0-0",
-      "transform_3d": {
-        "position": [
-          -1.1666999999999996,
-          -1.45,
           -2.7
         ],
         "rotation": [
@@ -2833,107 +836,21 @@
           1
         ],
         "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-0-1",
-      "name": "port-wall-0-1",
-      "transform_3d": {
-        "position": [
-          -1.1666999999999996,
-          1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  7.4,
+                  2.9,
+                  0.2
                 ]
               },
               "offset": [
@@ -2960,722 +877,12 @@
       }
     },
     {
-      "id": "port-wall-1-0",
-      "name": "port-wall-1-0",
+      "id": "starboard-wall",
+      "name": "starboard-wall",
       "transform_3d": {
         "position": [
-          1.2999999999999998,
-          -1.45,
-          -2.7
-        ],
-        "rotation": [
+          5.0,
           0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-1-1",
-      "name": "port-wall-1-1",
-      "transform_3d": {
-        "position": [
-          1.2999999999999998,
-          1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-2-0",
-      "name": "port-wall-2-0",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          -1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-2-1",
-      "name": "port-wall-2-1",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-3-0",
-      "name": "port-wall-3-0",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          -1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-3-1",
-      "name": "port-wall-3-1",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-4-0",
-      "name": "port-wall-4-0",
-      "transform_3d": {
-        "position": [
-          8.7,
-          -1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-4-1",
-      "name": "port-wall-4-1",
-      "transform_3d": {
-        "position": [
-          8.7,
-          1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-5-0",
-      "name": "port-wall-5-0",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          -1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "port-wall-5-1",
-      "name": "port-wall-5-1",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          1.45,
-          -2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-0-0",
-      "name": "starboard-wall-0-0",
-      "transform_3d": {
-        "position": [
-          -1.1666999999999996,
-          -1.45,
           2.7
         ],
         "rotation": [
@@ -3685,817 +892,21 @@
           1
         ],
         "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-0-1",
-      "name": "starboard-wall-0-1",
-      "transform_3d": {
-        "position": [
-          -1.1666999999999996,
-          1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-1-0",
-      "name": "starboard-wall-1-0",
-      "transform_3d": {
-        "position": [
-          1.2999999999999998,
-          -1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-1-1",
-      "name": "starboard-wall-1-1",
-      "transform_3d": {
-        "position": [
-          1.2999999999999998,
-          1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-2-0",
-      "name": "starboard-wall-2-0",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          -1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-2-1",
-      "name": "starboard-wall-2-1",
-      "transform_3d": {
-        "position": [
-          3.7667,
-          1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-3-0",
-      "name": "starboard-wall-3-0",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          -1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-3-1",
-      "name": "starboard-wall-3-1",
-      "transform_3d": {
-        "position": [
-          6.2333,
-          1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-4-0",
-      "name": "starboard-wall-4-0",
-      "transform_3d": {
-        "position": [
-          8.7,
-          -1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-4-1",
-      "name": "starboard-wall-4-1",
-      "transform_3d": {
-        "position": [
-          8.7,
-          1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-5-0",
-      "name": "starboard-wall-5-0",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          -1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "starboard-wall-5-1",
-      "name": "starboard-wall-5-1",
-      "transform_3d": {
-        "position": [
-          11.166699999999999,
-          1.45,
-          2.7
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.4667,
-          2.9,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  7.4,
+                  2.9,
+                  0.2
                 ]
               },
               "offset": [
@@ -4531,37 +942,20 @@
           0
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.707107,
+          0.0,
+          0.707107,
+          0.0
         ],
         "scale": [
-          0.12,
-          0.12,
-          0.7
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -4569,9 +963,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -4612,37 +1006,20 @@
           0
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
         ],
         "scale": [
-          0.12,
-          0.12,
-          3.0
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-rail.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -4661,37 +1038,20 @@
           -2.38
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          -0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.7,
-          0.12,
-          0.12
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -4699,9 +1059,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -4742,37 +1102,20 @@
           2.38
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          1.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "scale": [
-          0.7,
-          0.12,
-          0.12
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -4780,9 +1123,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -4823,37 +1166,20 @@
           0
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.5,
+          -0.5,
+          0.5,
+          0.5
         ],
         "scale": [
-          0.12,
-          0.12,
-          0.7
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -4861,9 +1187,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -4904,37 +1230,20 @@
           -2.38
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          -0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.7,
-          0.12,
-          0.12
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -4942,9 +1251,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -4985,37 +1294,20 @@
           2.38
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          1.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "scale": [
-          0.7,
-          0.12,
-          0.12
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5023,9 +1315,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -5066,37 +1358,20 @@
           0
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.5,
+          -0.5,
+          0.5,
+          0.5
         ],
         "scale": [
-          0.12,
-          0.12,
-          0.7
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5104,9 +1379,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -5147,37 +1422,20 @@
           -2.38
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          -0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.7,
-          0.12,
-          0.12
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5185,9 +1443,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -5228,37 +1486,20 @@
           2.38
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          1.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "scale": [
-          0.7,
-          0.12,
-          0.12
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5266,9 +1507,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -5309,37 +1550,20 @@
           0
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.5,
+          -0.5,
+          0.5,
+          0.5
         ],
         "scale": [
-          0.12,
-          0.12,
-          0.7
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.1,
-          "roughness": 0.5,
-          "emissive": [
-            0.08,
-            0.06,
-            0.0
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/grab-bar.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5347,9 +1571,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.35,
+                  0.06,
+                  0.06
                 ]
               },
               "offset": [
@@ -5402,20 +1626,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/crate.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.0,
-          "roughness": 0.8,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/crate.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5506,20 +1718,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/crate.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.0,
-          "roughness": 0.8,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/crate.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5610,20 +1810,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/crate.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.0,
-          "roughness": 0.8,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/crate.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -5708,30 +1896,12 @@
           1
         ],
         "scale": [
-          0.5,
-          0.08,
-          0.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            1.72,
-            1.32
-          ],
-          "override_factors": true
-        },
         "sindri.light": {
           "kind": "point",
           "color": [
@@ -5760,30 +1930,12 @@
           1
         ],
         "scale": [
-          0.5,
-          0.08,
-          0.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            1.72,
-            1.32
-          ],
-          "override_factors": true
-        },
         "sindri.light": {
           "kind": "point",
           "color": [
@@ -5812,30 +1964,12 @@
           1
         ],
         "scale": [
-          0.5,
-          0.08,
-          0.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            1.72,
-            1.32
-          ],
-          "override_factors": true
-        },
         "sindri.light": {
           "kind": "point",
           "color": [
@@ -5858,35 +1992,20 @@
           0
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          -0.0,
+          -0.0,
+          -0.707107,
+          0.707107
         ],
         "scale": [
-          0.08,
-          0.3,
-          0.5
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            0.24,
-            0.16
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/beacon.glb"
         },
         "sindri.light": {
           "kind": "point",
@@ -5901,8 +2020,35 @@
       }
     },
     {
-      "id": "chamber-deck-0-0",
-      "name": "chamber-deck-0-0",
+      "id": "refuge",
+      "name": "refuge",
+      "transform_3d": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sindri.model": {
+          "asset": "models/refuge.glb"
+        }
+      }
+    },
+    {
+      "id": "chamber-deck",
+      "name": "chamber-deck",
       "transform_3d": {
         "position": [
           -8.5,
@@ -5916,36 +2062,21 @@
           1
         ],
         "scale": [
-          2.2,
-          0.4,
-          2.6
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  1.1,
+                  0.2,
+                  1.3
                 ]
               },
               "offset": [
@@ -5972,8 +2103,8 @@
       }
     },
     {
-      "id": "chamber-overhead-0-0",
-      "name": "chamber-overhead-0-0",
+      "id": "chamber-overhead",
+      "name": "chamber-overhead",
       "transform_3d": {
         "position": [
           -8.5,
@@ -5987,36 +2118,21 @@
           1
         ],
         "scale": [
-          2.2,
-          0.4,
-          2.6
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  1.1,
+                  0.2,
+                  1.3
                 ]
               },
               "offset": [
@@ -6043,8 +2159,8 @@
       }
     },
     {
-      "id": "chamber-port-0-0",
-      "name": "chamber-port-0-0",
+      "id": "chamber-port",
+      "name": "chamber-port",
       "transform_3d": {
         "position": [
           -8.5,
@@ -6058,36 +2174,21 @@
           1
         ],
         "scale": [
-          2.2,
-          2.4,
-          0.4
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  1.1,
+                  1.2,
+                  0.2
                 ]
               },
               "offset": [
@@ -6114,8 +2215,8 @@
       }
     },
     {
-      "id": "chamber-starboard-0-0",
-      "name": "chamber-starboard-0-0",
+      "id": "chamber-starboard",
+      "name": "chamber-starboard",
       "transform_3d": {
         "position": [
           -8.5,
@@ -6129,36 +2230,21 @@
           1
         ],
         "scale": [
-          2.2,
-          2.4,
-          0.4
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  1.1,
+                  1.2,
+                  0.2
                 ]
               },
               "offset": [
@@ -6185,8 +2271,8 @@
       }
     },
     {
-      "id": "outer-bulkhead-port-0-0",
-      "name": "outer-bulkhead-port-0-0",
+      "id": "outer-bulkhead-port",
+      "name": "outer-bulkhead-port",
       "transform_3d": {
         "position": [
           -7.2,
@@ -6200,36 +2286,21 @@
           1
         ],
         "scale": [
-          0.4,
-          3.2,
-          0.7
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  1.6,
+                  0.35
                 ]
               },
               "offset": [
@@ -6256,8 +2327,8 @@
       }
     },
     {
-      "id": "outer-bulkhead-starboard-0-0",
-      "name": "outer-bulkhead-starboard-0-0",
+      "id": "outer-bulkhead-starboard",
+      "name": "outer-bulkhead-starboard",
       "transform_3d": {
         "position": [
           -7.2,
@@ -6271,36 +2342,21 @@
           1
         ],
         "scale": [
-          0.4,
-          3.2,
-          0.7
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  1.6,
+                  0.35
                 ]
               },
               "offset": [
@@ -6327,8 +2383,8 @@
       }
     },
     {
-      "id": "outer-bulkhead-lintel-0-0",
-      "name": "outer-bulkhead-lintel-0-0",
+      "id": "outer-bulkhead-lintel",
+      "name": "outer-bulkhead-lintel",
       "transform_3d": {
         "position": [
           -7.2,
@@ -6342,36 +2398,21 @@
           1
         ],
         "scale": [
-          0.4,
-          0.8,
-          1.2
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  0.4,
+                  0.6
                 ]
               },
               "offset": [
@@ -6398,8 +2439,8 @@
       }
     },
     {
-      "id": "outer-bulkhead-sill-0-0",
-      "name": "outer-bulkhead-sill-0-0",
+      "id": "outer-bulkhead-sill",
+      "name": "outer-bulkhead-sill",
       "transform_3d": {
         "position": [
           -7.2,
@@ -6413,36 +2454,21 @@
           1
         ],
         "scale": [
-          0.4,
-          0.4,
-          1.2
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  0.2,
+                  0.6
                 ]
               },
               "offset": [
@@ -6469,8 +2495,8 @@
       }
     },
     {
-      "id": "inner-bulkhead-port-0-0",
-      "name": "inner-bulkhead-port-0-0",
+      "id": "inner-bulkhead-port",
+      "name": "inner-bulkhead-port",
       "transform_3d": {
         "position": [
           -9.8,
@@ -6484,36 +2510,21 @@
           1
         ],
         "scale": [
-          0.4,
-          3.4,
-          2.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  1.7,
+                  1.15
                 ]
               },
               "offset": [
@@ -6540,8 +2551,8 @@
       }
     },
     {
-      "id": "inner-bulkhead-starboard-0-0",
-      "name": "inner-bulkhead-starboard-0-0",
+      "id": "inner-bulkhead-starboard",
+      "name": "inner-bulkhead-starboard",
       "transform_3d": {
         "position": [
           -9.8,
@@ -6555,36 +2566,21 @@
           1
         ],
         "scale": [
-          0.4,
-          3.4,
-          0.7
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  1.7,
+                  0.35
                 ]
               },
               "offset": [
@@ -6611,8 +2607,8 @@
       }
     },
     {
-      "id": "inner-bulkhead-lintel-0-0",
-      "name": "inner-bulkhead-lintel-0-0",
+      "id": "inner-bulkhead-lintel",
+      "name": "inner-bulkhead-lintel",
       "transform_3d": {
         "position": [
           -9.8,
@@ -6626,36 +2622,21 @@
           1
         ],
         "scale": [
-          0.4,
-          1.0,
-          1.2
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
+                  0.2,
                   0.5,
-                  0.5,
-                  0.5
+                  0.6
                 ]
               },
               "offset": [
@@ -6682,8 +2663,8 @@
       }
     },
     {
-      "id": "inner-bulkhead-sill-0-0",
-      "name": "inner-bulkhead-sill-0-0",
+      "id": "inner-bulkhead-sill",
+      "name": "inner-bulkhead-sill",
       "transform_3d": {
         "position": [
           -9.8,
@@ -6697,107 +2678,21 @@
           1
         ],
         "scale": [
-          0.4,
-          0.4,
-          1.2
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-deck-0-0",
-      "name": "cabin-deck-0-0",
-      "transform_3d": {
-        "position": [
-          -15.3333,
-          -2.7,
-          -0.35
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  0.2,
+                  0.6
                 ]
               },
               "offset": [
@@ -6824,84 +2719,13 @@
       }
     },
     {
-      "id": "cabin-deck-0-1",
-      "name": "cabin-deck-0-1",
-      "transform_3d": {
-        "position": [
-          -15.3333,
-          -2.7,
-          1.75
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-deck-1-0",
-      "name": "cabin-deck-1-0",
+      "id": "cabin-deck",
+      "name": "cabin-deck",
       "transform_3d": {
         "position": [
           -13.2,
           -2.7,
-          -0.35
+          0.7
         ],
         "rotation": [
           0,
@@ -6910,36 +2734,21 @@
           1
         ],
         "scale": [
-          2.1333,
-          0.4,
-          2.1
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  3.2,
+                  0.2,
+                  2.1
                 ]
               },
               "offset": [
@@ -6966,368 +2775,13 @@
       }
     },
     {
-      "id": "cabin-deck-1-1",
-      "name": "cabin-deck-1-1",
-      "transform_3d": {
-        "position": [
-          -13.2,
-          -2.7,
-          1.75
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-deck-2-0",
-      "name": "cabin-deck-2-0",
-      "transform_3d": {
-        "position": [
-          -11.0667,
-          -2.7,
-          -0.35
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-deck-2-1",
-      "name": "cabin-deck-2-1",
-      "transform_3d": {
-        "position": [
-          -11.0667,
-          -2.7,
-          1.75
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-overhead-0-0",
-      "name": "cabin-overhead-0-0",
-      "transform_3d": {
-        "position": [
-          -15.3333,
-          0.3,
-          -0.35
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-overhead-0-1",
-      "name": "cabin-overhead-0-1",
-      "transform_3d": {
-        "position": [
-          -15.3333,
-          0.3,
-          1.75
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-overhead-1-0",
-      "name": "cabin-overhead-1-0",
+      "id": "cabin-overhead",
+      "name": "cabin-overhead",
       "transform_3d": {
         "position": [
           -13.2,
           0.3,
-          -0.35
+          0.7
         ],
         "rotation": [
           0,
@@ -7336,36 +2790,21 @@
           1
         ],
         "scale": [
-          2.1333,
-          0.4,
-          2.1
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  3.2,
+                  0.2,
+                  2.1
                 ]
               },
               "offset": [
@@ -7392,292 +2831,8 @@
       }
     },
     {
-      "id": "cabin-overhead-1-1",
-      "name": "cabin-overhead-1-1",
-      "transform_3d": {
-        "position": [
-          -13.2,
-          0.3,
-          1.75
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-overhead-2-0",
-      "name": "cabin-overhead-2-0",
-      "transform_3d": {
-        "position": [
-          -11.0667,
-          0.3,
-          -0.35
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-overhead-2-1",
-      "name": "cabin-overhead-2-1",
-      "transform_3d": {
-        "position": [
-          -11.0667,
-          0.3,
-          1.75
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          0.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-port-0-0",
-      "name": "cabin-port-0-0",
-      "transform_3d": {
-        "position": [
-          -15.3333,
-          -1.2,
-          -1.2
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          2.6,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-port-1-0",
-      "name": "cabin-port-1-0",
+      "id": "cabin-port",
+      "name": "cabin-port",
       "transform_3d": {
         "position": [
           -13.2,
@@ -7691,107 +2846,21 @@
           1
         ],
         "scale": [
-          2.1333,
-          2.6,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-port-2-0",
-      "name": "cabin-port-2-0",
-      "transform_3d": {
-        "position": [
-          -11.0667,
-          -1.2,
-          -1.2
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          2.1333,
-          2.6,
-          0.4
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  3.2,
+                  1.3,
+                  0.2
                 ]
               },
               "offset": [
@@ -7818,79 +2887,8 @@
       }
     },
     {
-      "id": "cabin-starboard-0-0",
-      "name": "cabin-starboard-0-0",
-      "transform_3d": {
-        "position": [
-          -15.3333,
-          -1.2,
-          2.6
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          2.1333,
-          2.6,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-starboard-1-0",
-      "name": "cabin-starboard-1-0",
+      "id": "cabin-starboard",
+      "name": "cabin-starboard",
       "transform_3d": {
         "position": [
           -13.2,
@@ -7904,107 +2902,21 @@
           1
         ],
         "scale": [
-          2.1333,
-          2.6,
-          0.4
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-starboard-2-0",
-      "name": "cabin-starboard-2-0",
-      "transform_3d": {
-        "position": [
-          -11.0667,
-          -1.2,
-          2.6
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          2.1333,
-          2.6,
-          0.4
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  3.2,
+                  1.3,
+                  0.2
                 ]
               },
               "offset": [
@@ -8031,13 +2943,13 @@
       }
     },
     {
-      "id": "cabin-aft-0-0",
-      "name": "cabin-aft-0-0",
+      "id": "cabin-aft",
+      "name": "cabin-aft",
       "transform_3d": {
         "position": [
           -16.2,
           -1.2,
-          -0.35
+          0.7
         ],
         "rotation": [
           0,
@@ -8046,107 +2958,21 @@
           1
         ],
         "scale": [
-          0.4,
-          3.4,
-          2.1
-        ]
-      },
-      "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
-        "sindri.physics3d.collider": {
-          "pieces": [
-            {
-              "shape": {
-                "shape": "box",
-                "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
-                ]
-              },
-              "offset": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                0,
-                0,
-                1
-              ],
-              "sensor": false,
-              "layers": {
-                "memberships": 1,
-                "filter": 4294967295
-              },
-              "friction": 0.6,
-              "restitution": 0.1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "cabin-aft-0-1",
-      "name": "cabin-aft-0-1",
-      "transform_3d": {
-        "position": [
-          -16.2,
-          -1.2,
-          1.75
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
+          1,
+          1,
           1
-        ],
-        "scale": [
-          0.4,
-          3.4,
-          2.1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.3,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.2,
+                  1.7,
+                  2.1
                 ]
               },
               "offset": [
@@ -8188,41 +3014,21 @@
           1
         ],
         "scale": [
-          2.0,
-          0.55,
-          0.8
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.35,
-            0.4,
-            0.5,
-            1.0
-          ],
-          "emissive": [
-            0,
-            0,
-            0
-          ],
-          "metallic": 0.2,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  1.0,
+                  0.275,
+                  0.4
                 ]
               },
               "offset": [
@@ -8264,41 +3070,21 @@
           1
         ],
         "scale": [
-          1.2,
-          1.0,
-          0.6
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.25,
-            0.28,
-            0.3,
-            1.0
-          ],
-          "emissive": [
-            0.05,
-            0.25,
-            0.35
-          ],
-          "metallic": 0.2,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
+                  0.6,
                   0.5,
-                  0.5,
-                  0.5
+                  0.3
                 ]
               },
               "offset": [
@@ -8340,41 +3126,21 @@
           1
         ],
         "scale": [
-          0.9,
-          1.8,
-          0.9
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.4,
-            0.42,
-            0.38,
-            1.0
-          ],
-          "emissive": [
-            0.4,
-            0.08,
-            0.02
-          ],
-          "metallic": 0.2,
-          "roughness": 0.7,
-          "override_factors": true
-        },
         "sindri.physics3d.collider": {
           "pieces": [
             {
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.45,
+                  0.9,
+                  0.45
                 ]
               },
               "offset": [
@@ -8416,26 +3182,14 @@
           1
         ],
         "scale": [
-          0.15,
-          2.0,
-          1.2
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/door.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.4,
-          "roughness": 0.5,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/door.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -8443,9 +3197,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.075,
+                  1.0,
+                  0.6
                 ]
               },
               "offset": [
@@ -8487,26 +3241,14 @@
           1
         ],
         "scale": [
-          0.15,
-          2.0,
-          1.2
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/door.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "metallic": 0.4,
-          "roughness": 0.5,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/door.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -8514,9 +3256,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.075,
+                  1.0,
+                  0.6
                 ]
               },
               "offset": [
@@ -8577,38 +3319,23 @@
         "position": [
           -8.5,
           -1.1,
-          2.35
+          2.34
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          1.0,
+          0.0,
+          0.0
         ],
         "scale": [
-          0.08,
-          0.3,
-          0.22
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.15,
-            0.2,
-            0.18,
-            1
-          ],
-          "emissive": [
-            0.2,
-            0.9,
-            0.5
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/keypad.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -8661,40 +3388,25 @@
       "name": "cabin-panel",
       "transform_3d": {
         "position": [
-          -10.05,
+          -10.04,
           -1.1,
-          2.4
+          2.315
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          -0.0,
+          -0.707107,
+          -0.0,
+          0.707107
         ],
         "scale": [
-          0.08,
-          0.3,
-          0.22
+          0.75,
+          0.75,
+          0.75
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.15,
-            0.2,
-            0.18,
-            1
-          ],
-          "emissive": [
-            0.2,
-            0.9,
-            0.5
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/keypad.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -8713,35 +3425,20 @@
           0.6
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
         ],
         "scale": [
-          0.08,
-          0.3,
-          0.22
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.15,
-            0.2,
-            0.18,
-            1
-          ],
-          "emissive": [
-            0.2,
-            0.9,
-            0.5
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/keypad.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -8863,30 +3560,12 @@
           1
         ],
         "scale": [
-          0.5,
-          0.08,
-          0.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            1.6,
-            1.2
-          ],
-          "override_factors": true
-        },
         "sindri.light": {
           "kind": "point",
           "color": [
@@ -8915,30 +3594,12 @@
           1
         ],
         "scale": [
-          0.5,
-          0.08,
-          0.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            1.6,
-            1.2
-          ],
-          "override_factors": true
-        },
         "sindri.light": {
           "kind": "point",
           "color": [
@@ -8967,30 +3628,12 @@
           1
         ],
         "scale": [
-          0.5,
-          0.08,
-          0.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            0.6,
-            2.0,
-            0.9
-          ],
-          "override_factors": true
-        },
         "sindri.light": {
           "kind": "point",
           "color": [
@@ -9025,20 +3668,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.25,
-            0.21,
-            0.17,
-            1.0
-          ],
-          "metallic": 0.35,
-          "roughness": 0.8,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/service-cable.glb"
         }
       }
     },
@@ -9064,20 +3695,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.25,
-            0.21,
-            0.17,
-            1.0
-          ],
-          "metallic": 0.35,
-          "roughness": 0.8,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/service-cable.glb"
         }
       }
     },
@@ -9103,20 +3722,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.25,
-            0.21,
-            0.17,
-            1.0
-          ],
-          "metallic": 0.35,
-          "roughness": 0.8,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/service-cable.glb"
         }
       }
     },
@@ -9142,25 +3749,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.9,
-            0.7,
-            0.2,
-            1.0
-          ],
-          "emissive": [
-            0.12,
-            0.08,
-            0.0
-          ],
-          "metallic": 0.3,
-          "roughness": 0.6,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/guide-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -9175,39 +3765,24 @@
       "transform_3d": {
         "position": [
           -13.0,
-          0.0,
-          0.7
+          0.03,
+          0.3
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.18,
-          0.12,
-          0.18
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            0.16,
-            0.08
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/beacon.glb"
         },
         "sindri.light": {
           "kind": "point",
@@ -9231,40 +3806,25 @@
       "name": "alarm-1",
       "transform_3d": {
         "position": [
-          -8.5,
-          -0.2,
-          1.5
+          -8.9,
+          -0.17,
+          1.0
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.18,
-          0.12,
-          0.18
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            0.16,
-            0.08
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/beacon.glb"
         },
         "sindri.light": {
           "kind": "point",
@@ -9289,39 +3849,24 @@
       "transform_3d": {
         "position": [
           -7.25,
-          0.3,
-          2.7
+          0.38,
+          2.6
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          1.0,
+          0.0,
+          0.0,
+          0.0
         ],
         "scale": [
-          0.18,
-          0.12,
-          0.18
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            0.16,
-            0.08
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/beacon.glb"
         },
         "sindri.light": {
           "kind": "point",
@@ -9346,39 +3891,24 @@
       "transform_3d": {
         "position": [
           0.5,
-          2.35,
-          -2.3
+          2.43,
+          -2.2
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.18,
-          0.12,
-          0.18
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            0.16,
-            0.08
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/beacon.glb"
         },
         "sindri.light": {
           "kind": "point",
@@ -9403,39 +3933,24 @@
       "transform_3d": {
         "position": [
           6.5,
-          2.35,
-          2.3
+          2.43,
+          2.2
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.18,
-          0.12,
-          0.18
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            0.16,
-            0.08
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/beacon.glb"
         },
         "sindri.light": {
           "kind": "point",
@@ -9460,39 +3975,24 @@
       "transform_3d": {
         "position": [
           11.0,
-          2.35,
-          -2.3
+          2.43,
+          -2.2
         ],
         "rotation": [
-          0,
-          0,
-          0,
-          1
+          0.0,
+          0.0,
+          0.0,
+          1.0
         ],
         "scale": [
-          0.18,
-          0.12,
-          0.18
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            2.0,
-            0.16,
-            0.08
-          ],
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/beacon.glb"
         },
         "sindri.light": {
           "kind": "point",
@@ -9536,33 +4036,6 @@
         "sindri.script": {
           "source": "scripts/alarm.decay",
           "script": "Alarms"
-        }
-      }
-    },
-    {
-      "id": "stars",
-      "name": "stars",
-      "transform_3d": {
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "components": {
-        "sindri.model": {
-          "asset": "models/stars.glb"
         }
       }
     },
@@ -12714,6 +7187,33 @@
       }
     },
     {
+      "id": "ruin",
+      "name": "ruin",
+      "transform_3d": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": {
+        "sindri.model": {
+          "asset": "models/ruin.glb"
+        }
+      }
+    },
+    {
       "id": "wreck",
       "name": "Wreck",
       "transform_3d": {
@@ -12736,7 +7236,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/wreck.glb"
+          "asset": "models/derelict.glb"
         },
         "sindri.physics3d.model_collider": {
           "asset": "models/wreck.glb",
@@ -12789,8 +7289,8 @@
       "name": "hatch-lamp",
       "transform_3d": {
         "position": [
-          7.0,
-          1.8,
+          12.7,
+          1.75,
           0.0
         ],
         "rotation": [
@@ -12800,30 +7300,12 @@
           1
         ],
         "scale": [
-          0.5,
-          0.08,
-          0.3
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/panel.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.2,
-            0.2,
-            0.2,
-            1
-          ],
-          "emissive": [
-            1.7,
-            1.8,
-            2.0
-          ],
-          "override_factors": true
-        },
         "sindri.light": {
           "kind": "point",
           "color": [
@@ -12859,7 +7341,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -12929,7 +7411,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -12999,7 +7481,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13069,7 +7551,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -13139,7 +7621,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13209,7 +7691,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13279,7 +7761,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -13349,7 +7831,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13419,7 +7901,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13489,7 +7971,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -13559,7 +8041,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13629,7 +8111,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13699,7 +8181,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -13769,7 +8251,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13839,7 +8321,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -13909,7 +8391,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -13979,7 +8461,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -14049,7 +8531,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -14119,7 +8601,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -14189,7 +8671,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -14259,7 +8741,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/plate.glb"
+          "asset": "models/torn-plate.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/plate.glb",
@@ -14329,7 +8811,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/girder.glb"
+          "asset": "models/truss.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/girder.glb",
@@ -14399,7 +8881,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/canister.glb"
+          "asset": "models/salvage-flask.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/canister.glb",
@@ -14469,7 +8951,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/canister.glb"
+          "asset": "models/salvage-flask.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/canister.glb",
@@ -14539,7 +9021,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/canister.glb"
+          "asset": "models/salvage-flask.glb"
         },
         "sindri.physics3d.model_convex_collider": {
           "asset": "models/canister.glb",
@@ -20837,8 +15319,8 @@
             0.79,
             0.53
           ],
-          "intensity": 2.1,
-          "range": 3.8
+          "intensity": 6.0,
+          "range": 7.0
         }
       },
       "parent": "shuttle"
@@ -20872,8 +15354,8 @@
             0.79,
             0.53
           ],
-          "intensity": 2.1,
-          "range": 3.8
+          "intensity": 6.0,
+          "range": 7.0
         }
       },
       "parent": "shuttle"
@@ -20907,8 +15389,8 @@
             0.79,
             0.53
           ],
-          "intensity": 2.1,
-          "range": 3.8
+          "intensity": 6.0,
+          "range": 7.0
         }
       },
       "parent": "shuttle"
@@ -20942,8 +15424,8 @@
             0.79,
             0.53
           ],
-          "intensity": 2.1,
-          "range": 3.8
+          "intensity": 6.0,
+          "range": 7.0
         }
       },
       "parent": "shuttle"
@@ -20977,8 +15459,8 @@
             0.79,
             0.53
           ],
-          "intensity": 2.1,
-          "range": 3.8
+          "intensity": 6.0,
+          "range": 7.0
         }
       },
       "parent": "shuttle"
@@ -22017,10 +16499,10 @@
             0.95,
             1.0
           ],
-          "intensity": 2.5,
-          "range": 14.0,
-          "inner_angle": 0.25,
-          "outer_angle": 0.5
+          "intensity": 5.5,
+          "range": 24.0,
+          "inner_angle": 0.08,
+          "outer_angle": 0.56
         }
       },
       "parent": "eye"
@@ -22048,7 +16530,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/body.glb"
+          "asset": "models/suit.glb"
         }
       },
       "parent": "diver"
@@ -22076,7 +16558,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/forearm.glb"
+          "asset": "models/suit-forearm.glb"
         }
       },
       "parent": "eye"
@@ -22171,7 +16653,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/oxygen-canister.glb"
+          "asset": "models/oxygen-bottle.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -22203,7 +16685,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/oxygen-canister.glb"
+          "asset": "models/oxygen-bottle.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -22235,7 +16717,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/oxygen-canister.glb"
+          "asset": "models/oxygen-bottle.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -22267,7 +16749,7 @@
       },
       "components": {
         "sindri.model": {
-          "asset": "models/oxygen-canister.glb"
+          "asset": "models/oxygen-bottle.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -23734,9 +18216,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -23796,9 +18277,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -23858,9 +18338,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -23920,9 +18399,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -23982,9 +18460,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24044,9 +18521,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24106,9 +18582,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24168,9 +18643,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24230,9 +18704,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24292,9 +18765,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24354,9 +18826,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24416,9 +18887,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24478,9 +18948,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24540,9 +19009,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24602,9 +19070,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24664,9 +19131,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24726,9 +19192,8 @@
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/line.png"
+        "sindri.model": {
+          "asset": "models/tether-rope.glb"
         },
         "sindri.tags": {
           "tags": [
@@ -24754,26 +19219,14 @@
           1
         ],
         "scale": [
-          0.35,
-          5.0,
-          0.35
+          1,
+          1,
+          1
         ]
       },
       "components": {
-        "sindri.mesh": {
-          "primitive": "cube",
-          "texture": "textures/grip.png"
-        },
-        "sindri.material": {
-          "base_color": [
-            0.55,
-            0.55,
-            0.55,
-            1
-          ],
-          "metallic": 0.4,
-          "roughness": 0.6,
-          "override_factors": true
+        "sindri.model": {
+          "asset": "models/stanchion.glb"
         },
         "sindri.physics3d.collider": {
           "pieces": [
@@ -24781,9 +19234,9 @@
               "shape": {
                 "shape": "box",
                 "half_extents": [
-                  0.5,
-                  0.5,
-                  0.5
+                  0.175,
+                  2.5,
+                  0.175
                 ]
               },
               "offset": [

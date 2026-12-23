@@ -180,9 +180,9 @@ class Mesh:
     # --- Writing --------------------------------------------------------------
 
     def write(self, path, materials, name="model", *, textures=None):
-        """Write a GLB with optional material names mapped to PNG slots and UV projections.
+        """Write a GLB with optional material names mapped to picture slots and UV projections.
 
-        Each material entry holds a dict of glTF texture slots to PNG bytes, and
+        Each material entry holds a dict of glTF texture slots to PNG or JPEG bytes, and
         a function mapping a position and normal to UV0.
         """
         binary = bytearray()
@@ -261,8 +261,10 @@ class Mesh:
             "buffers": [{"byteLength": len(binary)}],
         }
         if images:
-            document["images"] = [{"bufferView": view, "mimeType": "image/png"}
-                                  for _, view in images.values()]
+            document["images"] = [
+                {"bufferView": view,
+                 "mimeType": "image/jpeg" if data.startswith(b"\xff\xd8") else "image/png"}
+                for data, (_, view) in images.items()]
             document["textures"] = [{"source": i} for i in range(len(images))]
         if any("extensions" in m for m in gltf_materials):
             document["extensionsUsed"] = ["KHR_materials_emissive_strength"]
