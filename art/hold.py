@@ -518,12 +518,13 @@ def ship():
             "sindri.script": {"source": "scripts/airlock.decay", "script": "Airlock"}}),
         panel("airlock-panel", ((cx0 + cx1) / 2, -1.1, cz1 - 0.06), 180),
         # The chamber's own display, above its panel: pressure, the doors and
-        # what the airlock is doing, read on the wall rather than the screen.
-        entity("airlock-display", "airlock-display", position=((cx0 + cx1) / 2, -0.55, cz1 - 0.06),
+        # what the airlock is doing, read on the wall rather than the screen. The
+        # wall's screen is 0.42 wide and 0.34 high, so the words are sized to it.
+        entity("airlock-display", "airlock-display", position=((cx0 + cx1) / 2, -0.58, cz1 - 0.06),
                rotation=quat((0.0, 1.0, 0.0), 180),
                **{"sindri.text": {"text": "", "anchor": "center", "color": [0.55, 1.0, 0.7, 1.0],
-                                  "font": "fonts/ChakraPetch-Regular.ttf", "font_size": 0.07,
-                                  "line_height": 0.085, "layer": 30, "follow_rotation": True}}),
+                                  "font": "fonts/ChakraPetch-Regular.ttf", "font_size": 0.029,
+                                  "line_height": 0.06, "layer": 30, "follow_rotation": True}}),
         panel("cabin-panel", (kx1 - 0.04, -1.1, DOOR_Z[1] + 0.215), -90, 0.75),
         panel("hold-panel", (cx1 + w + 0.05, -1.1, DOOR_Z[0] - 0.3), 90),
         zone("cabin-zone", CABIN),

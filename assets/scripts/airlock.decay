@@ -122,6 +122,6 @@ script Airlock {
         if this.outer_open > 0.0 { outer = "OPEN"; }
         Ui.set_text(World.find("airlock-display"), "AIRLOCK  " + state
             + "\nPRESSURE " + (p * 101.3).fixed(1) + " KPA"
-            + "\nINNER " + inner + "   OUTER " + outer);
+            + "\nINNER " + inner + "\nOUTER " + outer);
     }
 }
