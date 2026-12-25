@@ -17,17 +17,17 @@ path = "src/lib.rs"
 # The engine at the commit in .sindri-engine. Change both together:
 # python3 tools/pin_engine.py <commit>
 [dependencies]
-sindri-platform = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1", default-features = false }
-sindri-runtime = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
+sindri-platform = { git = "https://github.com/vardirhq/sindri-engine", rev = "6f47a697e55b136605d5772e66b80552f9ec87fc", default-features = false }
+sindri-runtime = { git = "https://github.com/vardirhq/sindri-engine", rev = "6f47a697e55b136605d5772e66b80552f9ec87fc" }
 
 [dev-dependencies]
 glam = { version = "0.34", features = ["bytemuck"] }
 serde_json = "1"
-sindri = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
-sindri-assets = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
-sindri-core = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
-sindri-render = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
-sindri-scene = { git = "https://github.com/vardirhq/sindri-engine", rev = "ddf812ce5cfa5a9b5e5bde50923668050c791cf1" }
+sindri = { git = "https://github.com/vardirhq/sindri-engine", rev = "6f47a697e55b136605d5772e66b80552f9ec87fc" }
+sindri-assets = { git = "https://github.com/vardirhq/sindri-engine", rev = "6f47a697e55b136605d5772e66b80552f9ec87fc" }
+sindri-core = { git = "https://github.com/vardirhq/sindri-engine", rev = "6f47a697e55b136605d5772e66b80552f9ec87fc" }
+sindri-render = { git = "https://github.com/vardirhq/sindri-engine", rev = "6f47a697e55b136605d5772e66b80552f9ec87fc" }
+sindri-scene = { git = "https://github.com/vardirhq/sindri-engine", rev = "6f47a697e55b136605d5772e66b80552f9ec87fc" }
 
 [workspace]
 
